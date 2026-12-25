@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVH — Nine-Theory Synchronized Mathematical Animations</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #F8FAFC;
+      --foreground: #0F172A;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --muted-foreground: #475569;
+      --primary: #1D4E89;
+      --primary-foreground: #FFFFFF;
+      --accent: #E2E8F0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .card-frame {
+      box-shadow: 0 18px 42px -16px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(148, 163, 184, 0.32);
+    }
+    canvas {
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-4">
+    <!-- Top Editorial Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">
+          SVH &middot; 104/104 Machine-Verified Ecosystem &middot; Multi-Century Lineages
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)] mt-0.5">
+          One Red Dot Seen by Nine Theories &mdash; Three SVH Theorem Lineages
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Every lineage traces one mathematical state across eight exact/deterministic eras (1545&ndash;2026) into the ninth open stochastic frontier. Click any panel to inspect its Lean&nbsp;4 theorem and historical age gap.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnRecord"
+          class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          Record 10s WebM Loop
+        </button>
+      </div>
+    </div>
+
+    <!-- Lineage Selector Tabs -->
+    <div id="tabs" class="flex gap-2 overflow-x-auto pb-1 whitespace-nowrap"></div>
+
+    <!-- Main Split Layout: Crisp 3x3 Card Canvas + Live Inspector -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left: The Synchronized 3x3 Card -->
+      <div class="lg:col-span-7 flex flex-col items-center space-y-3 min-w-0">
+        <div class="w-full max-w-[600px] rounded-2xl overflow-hidden card-frame bg-white">
+          <canvas id="stage" width="1200" height="1480" class="w-full h-auto"></canvas>
+        </div>
+
+        <!-- Playback & Scrubber Bar -->
+        <div class="w-full max-w-[600px] bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center gap-3 text-xs">
+          <button id="btnPlay"
+            class="px-3 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer min-w-[66px]">
+            Pause
+          </button>
+          <input id="scrubber" type="range" min="0" max="1000" value="0"
+            class="flex-1 min-w-[140px] accent-[var(--primary)] cursor-pointer" />
+          <span id="timeLabel" class="font-mono tabular text-[var(--foreground)] w-[68px] text-right">0.00 / 10s</span>
+          <select id="speedSelect"
+            class="bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] rounded-md px-2 py-1 text-xs cursor-pointer">
+            <option value="0.5">0.5&times;</option>
+            <option value="1" selected>1.0&times;</option>
+            <option value="1.5">1.5&times;</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Right: Lineage Hook + Selected Panel Inspector -->
+      <div class="lg:col-span-5 space-y-3.5 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="lineageBadge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--accent)] text-[var(--foreground)]"></span>
+            <span id="spanAge" class="text-xs font-mono tabular text-[var(--muted-foreground)]"></span>
+          </div>
+          <h2 id="lineageHeadline" class="text-base font-bold text-[var(--foreground)] leading-snug"></h2>
+          <p id="lineageStory" class="text-xs leading-relaxed text-[var(--muted-foreground)]"></p>
+          <div id="liveStateStrip" class="pt-2 border-t border-[var(--border)] font-mono tabular text-xs text-[var(--foreground)] flex flex-wrap gap-x-4 gap-y-1"></div>
+        </div>
+
+        <!-- Clicked / Active Panel Inspector -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+              Panel Inspector (Click Any Tile)
+            </span>
+            <span id="panelNumBadge" class="text-xs font-mono tabular font-semibold text-[var(--foreground)]"></span>
+          </div>
+          <div class="flex items-baseline justify-between gap-2">
+            <h3 id="panelTitle" class="text-base font-bold text-[#9B2226]"></h3>
+            <span id="panelYear" class="text-xs font-mono tabular text-[var(--muted-foreground)]"></span>
+          </div>
+          <div id="panelEq" class="font-serif text-sm px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></div>
+          <p id="panelDesc" class="text-xs leading-relaxed text-[var(--muted-foreground)]"></p>
+          <div class="pt-2 border-t border-[var(--border)] space-y-2 text-xs">
+            <div class="space-y-1">
+              <div class="text-[var(--muted-foreground)]">SVH Proof / Cert:</div>
+              <code id="panelLean" class="block font-mono text-[11px] leading-snug px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] break-words"></code>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-[var(--muted-foreground)] shrink-0">Historical Gap:</span>
+              <span id="panelGap" class="font-mono tabular text-right text-[var(--foreground)]"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick 9-Tile Selector Strip -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[var(--muted-foreground)] mb-2">
+            Jump to Panel
+          </div>
+          <div id="panelButtons" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // Exact @matheorems visual palette
+  const PAL = {
+    bg: "#FFFFFF",
+    cardBorder: "#E2E8F0",
+    header: "#1E293B",
+    title: "#A42429",
+    year: "#64748B",
+    eq: "#0F172A",
+    blue: "#1D4E89",
+    blueMid: "#3B71B8",
+    blueFill: "rgba(59, 113, 184, 0.16)",
+    blueLight: "rgba(59, 113, 184, 0.08)",
+    red: "#B91C1C",
+    redGlow: "rgba(185, 28, 28, 0.18)",
+    gold: "#C88A2E",
+    goldFill: "rgba(217, 155, 67, 0.22)",
+    goldLight: "rgba(217, 155, 67, 0.10)",
+    axis: "#64748B",
+    gray: "#94A3B8",
+    faint: "#CBD5E1"
+  };
+
+  // Deterministic pseudo-random helper for smooth stochastic Panel 9 flicker
+  function hash01(n) {
+    const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  // ============================================================================
+  // THREE VERIFIED SVH NINE-THEORY LINEAGES
+  // ============================================================================
+  const LINEAGES = [
+    {
+      id: "beal",
+      tabLabel: "1. Ratios to Beal's Conjecture",
+      cardHeader: "From elementary ratios to Beal's Conjecture",
+      badge: "Lineage 1 · Flagship Beal Bridges",
+      spanAge: "1806 → 2026 (220 yrs)",
+      headline: "Harris's 1913 EOQ ratio J(k) and Eisenstein's 1844 norm sit verbatim inside the 2026 Beal–Frey curve.",
+      story: "The crimson dot is one Beal power-balance ratio k = A^x / B^y (equivalently u = A^x / C^z = k/(k+1)) seen by nine theories. In the first eight it follows an exact, Lean 4-verified path — from Argand clocks and factory EOQ valleys to j(E) ≥ 1728 and our 10^110.32 Proof-Collision vise — while in the ninth (Beal over ℤ) it dissolves into the three uneliminated non-CM twists and sparse Rank-3 Frobenius traces.",
+      liveReadout: (tau) => {
+        const lk = 1.60 * Math.sin(2 * Math.PI * tau);
+        const k = Math.exp(lk);
+        const u = k / (k + 1);
+        const J = 0.5 * (k + 1 / k);
+        const jFrey = 128 * Math.pow(2 * J + 1, 3) / (J + 1);
+        return [
+          `k = Aˣ/Bʸ = ${k.toFixed(2)}`,
+          `u = φ(k) = ${u.toFixed(3)}`,
+          `J(k) = ${J.toFixed(3)}`,
+          `j(E) = ${Math.round(jFrey).toLocaleString()}`
+        ];
+      },
+      panels: [
+        {
+          title: "Rational Argand clock",
+          year: "1806 / SVH",
+          eq: "φ(k) = k / (k + 1),  φ′ = 1/(k + 1)²",
+          lean: "textbook_newsvendor_scale_unification_and_reciprocal_mirror",
+          gap: "187 yrs older than Beal (1993)",
+          desc: "One rational ratio k maps onto the Argand clock circle with exact reciprocal mirror φ(1/k) = 1 − φ(k) across the vertical diameter and orthogonal Bezel-Barrier Tangent."
+        },
+        {
+          title: "Weighted AM–GM",
+          year: "1821",
+          eq: "(x+y)ˣ⁺ʸ(AB)ˣʸ ≤ xˣyʸCᶻ⁽ˣ⁺ʸ⁾",
+          lean: "beal_amgm_integer_radical_sharpener",
+          gap: "172 yrs older than Beal (1993)",
+          desc: "Because A^x + B^y = C^z cannot saturate both summands at once, Cauchy's weighted AM–GM caps u^(1/x)(1−u)^(1/y) at the unique gold peak u* = y/(x+y), giving a free 11.95×–24.56× Szpiro lift."
+        },
+        {
+          title: "Eisenstein norm",
+          year: "1844",
+          eq: "N(a − bω) = a² + ab + b² ≥ ¾M²",
+          lean: "SeriesI.EisensteinInt.norm_mul + ProofD.Q_ge_three_fourths_M_sq",
+          gap: "149 yrs older than Beal (1993)",
+          desc: "On the hexagonal lattice ℤ[ω], the chord u ↦ (1−u) − uω hits its exact minimum norm radius √3/2 at u = 1/2, forcing Q³ ≥ (27/64)M⁶ verbatim inside the Frey invariant c₄ = 16Q."
+        },
+        {
+          title: "Factory EOQ sensitivity",
+          year: "1913",
+          eq: "J(k) = ½(k + k⁻¹) ≥ 1",
+          lean: "frey_j_invariant_eoq_joukowsky_and_newsvendor_law",
+          gap: "80 yrs older than Beal (1993)",
+          desc: "Ford Whitman Harris's 1913 Economic Order Quantity sensitivity curve J(k) dips to its exact minimum J(1) = 1 at balanced demand/powers and rises symmetrically under k ↔ 1/k."
+        },
+        {
+          title: "Little's Law & SL₂(ℤ)",
+          year: "1961",
+          eq: "M_φ · M_μ = I,   μ(φ(k)) = k",
+          lean: "newsvendor_planck_sl2z_inverse_law",
+          gap: "32 yrs older than Beal (1993)",
+          desc: "Newsvendor odds φ(k) = k/(k+1) and Little's M/M/1 queue / Bose–Einstein Planck occupancy μ(u) = u/(1−u) are exact mutually inverse determinant-1 matrices in SL₂(ℤ)."
+        },
+        {
+          title: "Frey–Hellegouarch curve",
+          year: "1985",
+          eq: "j(E) = 128(2J + 1)³ / (J + 1) ≥ 1728",
+          lean: "frey_j_invariant_eoq_joukowsky_and_newsvendor_law",
+          gap: "Exact identity linking 1913 EOQ to 1985 Frey",
+          desc: "Substituting Harris's EOQ ratio J(k) produces the exact elliptic modular j-invariant of the Beal–Frey curve, locked above Gaussian CM j = 1728 (equality iff A^x = B^y)."
+        },
+        {
+          title: "Function-field Beal k[X]",
+          year: "1981 / Lean 4",
+          eq: "deg(cᶻ) < deg rad(abc)  [Closed]",
+          lean: "ProofF.beal_polynomial_unconditional",
+          gap: "Unconditionally closed over k[X] (0 hypotheses)",
+          desc: "Over characteristic-0 polynomials k[X], Mason–Stothers forces deg(c^z) below the radical degree ceiling, unconditionally closing Beal's Conjecture with zero external axioms."
+        },
+        {
+          title: "Proof-Collision vise",
+          year: "2026 · Lean 4",
+          eq: "C₀ᵐᵃˣ = 10¹¹⁰·³²  (AM–GM Lift)",
+          lean: "ProofD.proof_collision_log10_closure + Bridge 1",
+          gap: "482T+ NEON checks + 24.56× free lift",
+          desc: "Our Gen-8 ARM64 NEON floor (M > 10^54) and AM–GM-sharpened Szpiro ceiling squeeze every putative solution out of finite height; any polynomial C₀ N⁸ bound below 10^110.32 seals (4,5,23)."
+        },
+        {
+          title: "Integer Beal over ℤ",
+          year: "Open · 2026",
+          eq: "Aˣ + Bʸ = Cᶻ  (3 Twists Open)",
+          lean: "A03_Halberstadt_Symplectic_PR (6 → 3 twists)",
+          gap: "Honest open frontier over ℤ ($1M AMS Prize)",
+          desc: "In the final panel, deterministic closure hits the integer frontier: BDMTV + Lean A03 leave three non-CM level-864 twists on (3,4,13) and sparse Rank-3 Frobenius traces (56.8% at q=157), where the red dot jumps across unresolved candidates."
+        }
+      ]
+    },
+    {
+      id: "motive",
+      tabLabel: "2. Cardano to Rank-3 Motives",
+      cardHeader: "From Cardano's cubic to Rank-3 motives",
+      badge: "Lineage 2 · Hypergeometric & ζ(4) Spine",
+      spanAge: "1545 → 2026 (481 yrs)",
+      headline: "Cardano's 1545 depressed cubic is literally the zero-drift excess s = −1 inside SVH's 2026 Rank-3 ₃F₂ motive.",
+      story: "The crimson dot tracks one hypergeometric coordinate t ∈ (0, 1) across 481 years of algebra and analysis. Through Cardano's missing square term, Vieta reciprocity, Euler's ζ(4), Simpson multisection, Clausen's square lift, Dirichlet's h(ℤ[ω]) = 1, Picard–Fuchs ODEs, and our PWZ Planck corridor it traces an exact rational path — before meeting the open mod-p Frobenius trace distribution in Panel 9.",
+      liveReadout: (tau) => {
+        const t = 0.08 + 0.84 * (0.5 - 0.5 * Math.cos(2 * Math.PI * tau));
+        const mu = t / (1 - t);
+        // Accurate partial sum of G(t) = 3F2(2/3, 11/12, 17/12; 1, 1; t)
+        let G = 1, term = 1;
+        for (let m = 1; m <= 80; m++) {
+          term *= ((m - 1/3) * (m - 1/12) * (m + 5/12)) / (m * m * m) * t;
+          G += term;
+        }
+        const ratio = (G - 1) / mu;
+        return [
+          `t = ${t.toFixed(3)}`,
+          `μ(t) = ${mu.toFixed(2)}`,
+          `G(t) = ${G.toFixed(3)}`,
+          `(G−1)/μ = ${ratio.toFixed(4)} ∈ (0.7892, 0.8657)`
+        ];
+      },
+      panels: [
+        {
+          title: "Cardano depressed cubic",
+          year: "1545",
+          eq: "m³ − (7/48)m + 5/432 = 0",
+          lean: "rank3_3f2_cardano_depressed_cubic_law",
+          gap: "481 yrs older than SVH Rank-3 motive (2026)",
+          desc: "The recurrence numerator (m − 1/3)(m − 1/12)(m + 5/12) has roots summing identically to 0: Cardano's vanishing m² term is exact DLMF §16.2 parametric excess s = −1."
+        },
+        {
+          title: "Vieta clock reciprocity",
+          year: "1615",
+          eq: "g′(z₁) · g′(z₂) = 1",
+          lean: "mobius_clock_vieta_multiplier_reciprocity",
+          gap: "411 yrs older than SVH 4,444-clock atlas",
+          desc: "Over any field K, Vieta's quadratic root formulas force the two fixed-point multipliers of every non-degenerate Möbius Argand clock to be exact reciprocals."
+        },
+        {
+          title: "Euler's ζ(4) spine",
+          year: "1734",
+          eq: "ζ(4) = π⁴/90,   ρ = 90/π⁴ ≈ 92.4%",
+          lean: "verify_zeta4_enumeration.rb (B ≤ 100 exact)",
+          gap: "292 yrs older than SVH clock enumeration",
+          desc: "The primitive survival density of degree-1 rational Argand clocks in 4-coefficient integer boxes is governed exactly by 1/ζ(4) = 90/π⁴, giving fifth-power growth (1440/π⁴)B⁵."
+        },
+        {
+          title: "Simpson multisection",
+          year: "1759",
+          eq: "(1 − 1/16) ζ(4) = π⁴/96",
+          lean: "simpson_h1_filter_zeta4_sixteenth_law",
+          gap: "267 yrs older than SVH Lobe–Seam DFT",
+          desc: "Thomas Simpson's 1759 series multisection filter Δ_F^(1) = (L − S)/2 extracts the exact 1/16 factor explaining the 2-adic even/odd box parity residual on V(B) = 2B²(2B+1)²."
+        },
+        {
+          title: "Clausen's square lift",
+          year: "1828",
+          eq: "[₂F₁(⅓, ¼; 13/12; t)]² = ₃F₂(⋯; t)",
+          lean: "svh_pwz_dlmf_engine.rb (DLMF-16.12 PASS)",
+          gap: "198 yrs older than SVH (3,4,p) Rank-3 lift",
+          desc: "Squaring a (3,4,p)-denominated Gauss hypergeometric clock ₂F₁ lifts it identically into a Rank-3 ₃F₂ series with zero exact-ℚ Cauchy residual."
+        },
+        {
+          title: "Dirichlet class number",
+          year: "1839",
+          eq: "L(1, χ₋₃) = π/(3√3) ⇒ h(ℤ[ω]) = 1",
+          lean: "verify_classical_frontier_bridges.rb (BRG-EIS-L1CHI3)",
+          gap: "187 yrs older than SVH Eisenstein descent",
+          desc: "Evaluating polylogarithms at the Eisenstein unit ω = exp(2πi/3) recovers Dirichlet's class-number identity certifying unique factorization h(ℤ[ω]) = 1."
+        },
+        {
+          title: "Picard–Fuchs ODE",
+          year: "1866",
+          eq: "[ϑ³ − t(ϑ+⅔)(ϑ+11/12)(ϑ+17/12)]G = 0",
+          lean: "svh_pwz_dlmf_engine.rb (DLMF-16.8, 0/1 err)",
+          gap: "160 yrs older than SVH MUM(0) verification",
+          desc: "G(t) is the unique holomorphic solution normalized by G(0) = 1 of this 3rd-order Fuchsian ODE, exhibiting Maximal Unipotent Monodromy {0,0,0} at t = 0 and three pure outer branches at ∞."
+        },
+        {
+          title: "PWZ & Planck corridor",
+          year: "1990 / 2026",
+          eq: "0.7892 < (G(t)−1)/μ(t) < 187/216",
+          lean: "svh_pwz_dlmf_engine.rb (19/19 Exact-ℚ PASS)",
+          gap: "Unifies DLMF §16.2/§16.3 + Gosper/WZ",
+          desc: "DLMF §16.2 excess s = −1 proves the exact lower Planck wall K = [Γ(2/3)Γ(11/12)Γ(17/12)]⁻¹ = 0.789216, while §16.3.1 gives upper Bezel-Barrier slope G'(0) = 187/216."
+        },
+        {
+          title: "Rank-3 Frobenius traces",
+          year: "Open · 2026",
+          eq: "a_q(H) mod 13  [Automorphy Open]",
+          lean: "ProofF.post2026_frontier_szpiro_thresholds",
+          gap: "Open automorphy lifting wall on (3,4,13)",
+          desc: "At finite primes q, Beukers–Cohen–Mellit Gauss-sum traces jump across sparse congruence classes (≤ 35/169 at q=37, 96/169 at q=157); proving Rank-3 potential automorphy remains open."
+        }
+      ]
+    },
+    {
+      id: "rh",
+      tabLabel: "3. Clocks to the Critical Line",
+      cardHeader: "From Möbius clocks to the critical line",
+      badge: "Lineage 3 · RH Argand-Clock & SL₂(ℤ) Bridges",
+      spanAge: "1545 → 2026 (481 yrs)",
+      headline: "Li's 1997 RH clock matrix factors identically as Gauss's 1801 S times Little's 1961 Planck matrix M_μ.",
+      story: "The crimson dot tracks one nontrivial zeta-zero height γ along Re(s) = 1/2 (tested against off-line pairs). Across eight exact Lean 4-verified algebraic and geometric theories — from Cardano shifts and Euler products to Argand unit clocks, Eisenstein order-3 symmetry, EOQ Joukowsky blow-up, and Zagier–Sarnak horocycles — its motion is rigid, before entering the open critical-strip Mertens fluctuation horizon in Panel 9.",
+      liveReadout: (tau) => {
+        const gamma = 14.1347 + 18.80 * (0.5 - 0.5 * Math.cos(2 * Math.PI * tau));
+        const theta = 2 * Math.atan(1 / (2 * gamma));
+        const deg = theta * 180 / Math.PI;
+        const rOff = 1 + 0.35 * Math.abs(Math.sin(Math.PI * tau));
+        const Joff = 0.5 * (rOff + 1 / rOff);
+        return [
+          `s = ½ + ${gamma.toFixed(2)}i`,
+          `|g(s)| = 1.000000`,
+          `θ = ${deg.toFixed(2)}°`,
+          `Off-line J(${rOff.toFixed(2)}) = ${Joff.toFixed(3)} > 1`
+        ];
+      },
+      panels: [
+        {
+          title: "Cardano–Jensen shift",
+          year: "1545 / 2019",
+          eq: "Δ₃ = −4p³ − 27q² = ∏(yᵢ−yⱼ)² ≥ 0",
+          lean: "cardano_depressed_cubic_jensen_shift",
+          gap: "474 yrs older than Griffin–Ono–Rolen–Zagier",
+          desc: "Cardano's depression shift Y = X + a₂/a₃ reduces every degree-3 Jensen polynomial of ξ(s) to Y³ + pY + q, certifying all-real roots whenever the discriminant square is non-negative."
+        },
+        {
+          title: "Euler product",
+          year: "1737",
+          eq: "ζ(s) = ∏ (1 − p⁻ˢ)⁻¹  (Re s > 1)",
+          lean: "verify_rh_argand_clock_bridges.rb (31/31 PASS)",
+          gap: "122 yrs older than Riemann's 1859 memoir",
+          desc: "In the convergent half-plane Re(s) > 1, Euler's prime product has zero roots and deterministic convergence, cleanly walled off from the critical strip by Re(s) = 1."
+        },
+        {
+          title: "Simpson strip filter",
+          year: "1759",
+          eq: "η(s) = (1 − 2¹⁻ˢ) ζ(s)  (0 < Re s < 1)",
+          lean: "verify_rh_argand_clock_bridges.rb (Euler–Maclaurin)",
+          gap: "100 yrs older than Riemann's continuation",
+          desc: "Simpson's alternating H = 1 sign filter cancels the pole at s = 1 and extends ζ(s) across the entire critical strip, where the spiral hits zero at each Riemann height γ_k."
+        },
+        {
+          title: "Argand critical clock",
+          year: "1806 / 1997",
+          eq: "|(s − 1)/s| = 1  ⇔  Re(s) = ½",
+          lean: "argand_clock_critical_line_iff",
+          gap: "Exact Lean 4 iff (0 sorryAx)",
+          desc: "Li's Möbius map g(s) = (s−1)/s obeys |g(s)|² = 1 + (1 − 2 Re s)/|s|²: every critical-line zero lies on the exact unit Argand rim |w| = 1, crowding toward w = +1 as γ → ∞."
+        },
+        {
+          title: "Eisenstein order-3 SL₂(ℤ)",
+          year: "1844 / SVH",
+          eq: "M_g = S · M_μ,   M_g² − M_g + I = 0",
+          lean: "li_mobius_sl2z_eisenstein_planck_factorization",
+          gap: "Gauss S (1801) × Little M_μ (1961) = Order 3",
+          desc: "Li's clock matrix factors identically as modular inversion S times Bridge 3's Planck matrix M_μ and obeys Eisenstein's exact order-3 polynomial M_g³ = −I."
+        },
+        {
+          title: "Riemann circle inversion",
+          year: "1859",
+          eq: "ξ(s) = ξ(1 − s)  ⇒  g(1−s)·g(s) = 1",
+          lean: "li_mobius_sl2z_eisenstein_planck_factorization",
+          gap: "Functional symmetry becomes radial inversion",
+          desc: "The reflection s ↔ 1 − s across Re(s) = 1/2 maps to exact unit-circle inversion w ↔ 1/w: any off-line zero splits into a reciprocal interior/exterior pair r and 1/r."
+        },
+        {
+          title: "EOQ Joukowsky blow-up",
+          year: "1913 / SVH",
+          eq: "J(r) = ½(r + r⁻¹) > 1 ⇒ rⁿ + r⁻ⁿ → ∞",
+          lean: "off_line_zero_eoq_joukowsky_growth",
+          gap: "84 yrs older than Li's criterion (1997)",
+          desc: "If a single zero leaves |w| = 1 (r ≠ 1), Harris's EOQ Joukowsky gap J(r) > 1 forces exponential radial divergence rⁿ + r⁻ⁿ → ∞, driving Li's coefficients λ_n negative."
+        },
+        {
+          title: "Zagier–Sarnak & Li λₙ",
+          year: "1981 / 1997",
+          eq: "λ_n = ∑ [1 − g(ρ)ⁿ] ≥ 0   (∀ n ≥ 1)",
+          lean: "verify_rh_argand_clock_bridges.rb (λ₁..λ₆ PASS)",
+          gap: "Two peer-reviewed SL₂(ℤ) RH equivalences",
+          desc: "Bridge 3's unipotent matrix M_φ generates closed horocycles on SL₂(ℤ)\\ℍ whose equidistribution rate O(y^(3/4−ε)) is equivalent to RH, matching Li's strict positivity λ₁..λ₆ > 0."
+        },
+        {
+          title: "Mertens strip horizon",
+          year: "Open · 2026",
+          eq: "M(X) = O(X^{1/2+ε})   [RH Open]",
+          lean: "Honest Boundary (3 Open Analytic Walls)",
+          gap: "Classical RH over ℚ remains open",
+          desc: "Inside the critical strip, proving M(X) = O(X^(1/2+ε)), global λ_n ≥ 0 for all n, or all-degree Jensen hyperbolicity (d ≥ 4) remains open; the crimson dot fluctuates inside the ±√X envelope."
+        }
+      ]
+    }
+  ];
+
+  // ============================================================================
+  // DRAWING HELPERS (CRISP RETINA VECTOR STYLE MATCHING @MATHEOREMS)
+  // ============================================================================
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const W = 1200, H = 1480;
+
+  function drawDot(x, y, r, fill, stroke) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    }
+  }
+
+  function drawRedParticle(x, y, r = 9.5) {
+    // Subtle soft crimson halo for legibility + crisp solid crimson dot
+    drawDot(x, y, r + 4, PAL.redGlow);
+    drawDot(x, y, r, PAL.red, "#FFFFFF");
+  }
+
+  function drawArrow(x1, y1, x2, y2, color, lw = 2.6, head = 9) {
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(ang - 0.42), y2 - head * Math.sin(ang - 0.42));
+    ctx.lineTo(x2 - head * Math.cos(ang + 0.42), y2 - head * Math.sin(ang + 0.42));
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function drawAxes(cx, cy, xMin, xMax, yMin, yMax, lblX, lblY) {
+    ctx.strokeStyle = PAL.axis;
+    ctx.lineWidth = 1.8;
+    // X axis
+    ctx.beginPath();
+    ctx.moveTo(xMin, cy);
+    ctx.lineTo(xMax, cy);
+    ctx.stroke();
+    // Y axis
+    ctx.beginPath();
+    ctx.moveTo(cx, yMax);
+    ctx.lineTo(cx, yMin);
+    ctx.stroke();
+    ctx.fillStyle = PAL.axis;
+    ctx.font = "italic 16px Georgia, 'Times New Roman', serif";
+    if (lblX) {
+      if (lblX.length > 2) {
+        ctx.textAlign = "right";
+        ctx.fillText(lblX, xMax, cy + 16);
+      } else {
+        ctx.textAlign = "left";
+        ctx.fillText(lblX, xMax + 5, cy + 5);
+      }
+    }
+    if (lblY) {
+      ctx.textAlign = "center";
+      ctx.fillText(lblY, cx, yMin - 7);
+    }
+  }
+
+  // Stylized SVH ∞/Φ emblem in top-right corner (mirroring @matheorems's π/∞ badge)
+  function drawEmblem(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+    // Blue infinity loop behind
+    ctx.strokeStyle = PAL.blueMid;
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    for (let i = 0; i <= 80; i++) {
+      const a = (i / 80) * Math.PI * 2;
+      const denom = 1 + Math.sin(a) * Math.sin(a);
+      const px = 22 * Math.cos(a) / denom;
+      const py = 18 * Math.sin(a) * Math.cos(a) / denom + 4;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    // Crisp dark Φ glyph overlapping
+    ctx.fillStyle = PAL.header;
+    ctx.font = "bold 42px Georgia, 'Times New Roman', serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Φ", 0, 2);
+    ctx.restore();
+  }
+
+  // ============================================================================
+  // 27 BESPOKE MATHEMATICAL PANEL RENDERERS
+  // Each draws inside box (bx, by, bw, bh) = diagram area of one grid cell
+  // ============================================================================
+  function drawPanelDiagram(lineageId, idx, bx, by, bw, bh, tau) {
+    const cx = bx + bw * 0.5;
+    const cy = by + bh * 0.5;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(bx - 16, by - 14, bw + 32, bh + 28);
+    ctx.clip();
+
+    if (lineageId === "beal") {
+      const lk = 1.60 * Math.sin(2 * Math.PI * tau);
+      const k = Math.exp(lk);
+      const u = k / (k + 1);
+      const J = 0.5 * (k + 1 / k);
+      const jFrey = 128 * Math.pow(2 * J + 1, 3) / (J + 1);
+
+      if (idx === 0) {
+        // 1. Rational Argand Clock: circle + vertical mirror + spoke + Bezel-Barrier Tangent
+        const R = Math.min(bw, bh) * 0.37;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = PAL.blueLight;
+        ctx.fill();
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = PAL.blue;
+        ctx.stroke();
+        // Gold vertical symmetry diameter (k <-> 1/k mirror)
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - R - 10);
+        ctx.lineTo(cx, cy + R + 10);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Angle mapped smoothly on upper arc: u in (0,1) -> ang in (0.15pi .. 0.85pi)
+        const ang = Math.PI * (0.12 + 0.76 * (1 - u));
+        const px = cx + R * Math.cos(ang);
+        const py = cy - R * Math.sin(ang);
+        const mx = cx - R * Math.cos(ang); // mirror 1/k
+        // Spoke from origin
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        // Bezel-Barrier Tangent (orthogonal to spoke at rim)
+        const tx = Math.sin(ang), ty = Math.cos(ang);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(px - tx * 46, py - ty * 46);
+        ctx.lineTo(px + tx * 46, py + ty * 46);
+        ctx.stroke();
+        // Mirror dot (1/k)
+        drawDot(mx, py, 5.5, PAL.gold, "#FFFFFF");
+        drawDot(cx, cy, 4.5, PAL.header);
+        drawRedParticle(px, py);
+        ctx.fillStyle = PAL.gold;
+        ctx.font = "italic 14px Georgia, serif";
+        ctx.textAlign = mx <= px ? "right" : "left";
+        ctx.fillText("1/k", mx + (mx <= px ? -10 : 10), py - 8);
+        ctx.fillStyle = PAL.header;
+        ctx.textAlign = px >= mx ? "left" : "right";
+        ctx.fillText("φ(k)", px + (px >= mx ? 10 : -10), py - 8);
+      } else if (idx === 1) {
+        // 2. Weighted AM-GM envelope u^(1/3)(1-u)^(1/4)
+        const x0 = bx + 22, x1 = bx + bw - 18, y0 = by + bh - 20, y1 = by + 18;
+        drawAxes(x0, y0, x0 - 6, x1, y1, y0 + 6, "u", "");
+        const f = (uu) => Math.pow(uu, 1/3) * Math.pow(1 - uu, 1/4);
+        const uStar = 4 / 7; // Wait: max of u^(1/3)(1-u)^(1/4) is at u/(1/3) = (1-u)/(1/4) => u* = (1/3)/(1/3+1/4) = 4/7
+        const fMax = f(uStar);
+        // Shaded area
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        for (let i = 0; i <= 100; i++) {
+          const uu = i / 100;
+          const xx = x0 + uu * (x1 - x0);
+          const yy = y0 - (f(uu) / fMax) * (y0 - y1 - 12);
+          ctx.lineTo(xx, yy);
+        }
+        ctx.lineTo(x1, y0);
+        ctx.closePath();
+        ctx.fillStyle = PAL.blueFill;
+        ctx.fill();
+        // Blue curve
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const uu = i / 100;
+          const xx = x0 + uu * (x1 - x0);
+          const yy = y0 - (f(uu) / fMax) * (y0 - y1 - 12);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.4;
+        ctx.stroke();
+        // Gold peak line at u* = 4/7
+        const xs = x0 + uStar * (x1 - x0);
+        const ys = y0 - (y0 - y1 - 12);
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(xs, y0);
+        ctx.lineTo(xs, ys);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawDot(xs, ys, 6, PAL.gold, "#FFFFFF");
+        ctx.fillStyle = PAL.gold;
+        ctx.font = "italic 14px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("u*", xs, y0 + 16);
+        // Crimson dot on curve
+        const px = x0 + u * (x1 - x0);
+        const py = y0 - (f(u) / fMax) * (y0 - y1 - 12);
+        drawRedParticle(px, py);
+      } else if (idx === 2) {
+        // 3. Eisenstein Ring Z[omega] lattice + chord z(u) = (1-u) - u*omega grazing r = sqrt(3)/2
+        const sc = Math.min(bw, bh) * 0.44;
+        const ox = cx - sc * 0.25, oy = cy + sc * 0.28;
+        // Faint hexagonal lattice points
+        for (let a = -2; a <= 2; a++) {
+          for (let b = -2; b <= 2; b++) {
+            const lx = ox + (a - 0.5 * b) * sc;
+            const ly = oy - (Math.sqrt(3) * 0.5 * b) * sc;
+            if (lx > bx + 8 && lx < bx + bw - 8 && ly > by + 8 && ly < by + bh - 8) {
+              drawDot(lx, ly, 3.2, PAL.faint);
+            }
+          }
+        }
+        // Gold minimum norm circle r = sqrt(3)/2 around origin
+        const rMin = (Math.sqrt(3) / 2) * sc;
+        ctx.beginPath();
+        ctx.arc(ox, oy, rMin, 0, Math.PI * 2);
+        ctx.fillStyle = PAL.goldLight;
+        ctx.fill();
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        // Blue unit circle r = 1
+        ctx.beginPath();
+        ctx.arc(ox, oy, sc, -Math.PI * 0.72, Math.PI * 0.15);
+        ctx.strokeStyle = PAL.blueMid;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Endpoints (1, 0) and (-omega) = (1/2, -sqrt(3)/2)? Wait: -omega = 1/2 - i*sqrt(3)/2; use +(-omega) conjugate = 1/2 + i*sqrt(3)/2 so upper half!
+        const p0x = ox + sc, p0y = oy;
+        const p1x = ox + 0.5 * sc, p1y = oy - (Math.sqrt(3) / 2) * sc;
+        // Wait: distance from origin to chord between (1,0) and (1/2, sqrt(3)/2) is sqrt(3)/2!
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(p0x, p0y);
+        ctx.lineTo(p1x, p1y);
+        ctx.stroke();
+        // Current point along chord z(u) = (1-u)*1 + u*(1/2 + i*sqrt(3)/2) -> |z(u)|^2 = 1 - u + u^2!
+        const px = p0x + u * (p1x - p0x);
+        const py = p0y + u * (p1y - p0y);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        drawDot(ox, oy, 4.5, PAL.header);
+        drawDot(p0x, p0y, 5, PAL.blue);
+        drawDot(p1x, p1y, 5, PAL.blue);
+        drawRedParticle(px, py);
+        ctx.fillStyle = PAL.header;
+        ctx.font = "italic 14px Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText("1", p0x + 8, p0y + 4);
+        ctx.textAlign = "right";
+        ctx.fillText("−ω̄", p1x - 10, p1y - 10);
+      } else if (idx === 3) {
+        // 4. Factory EOQ Joukowsky Sensitivity J(k) = (k + 1/k)/2 vs log(k)
+        const x0 = bx + 20, x1 = bx + bw - 20, y0 = by + bh - 18, y1 = by + 18;
+        drawAxes(cx, y0, x0, x1, y1, y0 + 5, "ln k", "J");
+        const maxLK = 1.85;
+        const mapX = (val) => cx + (val / maxLK) * (bw * 0.43);
+        const mapY = (jVal) => y0 - ((jVal - 0.6) / 2.9) * (y0 - y1);
+        // Gold floor J = 1
+        const yFloor = mapY(1.0);
+        ctx.fillStyle = PAL.goldLight;
+        ctx.fillRect(x0, yFloor, x1 - x0, y0 - yFloor);
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x0, yFloor);
+        ctx.lineTo(x1, yFloor);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Royal blue cosh curve J(k) = cosh(ln k)
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const v = -maxLK + (2 * maxLK * i) / 100;
+          const xx = mapX(v);
+          const yy = mapY(Math.cosh(v));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.4;
+        ctx.stroke();
+        // Current dot + vertical excess drop
+        const px = mapX(lk), py = mapY(J);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(px, yFloor);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        drawDot(cx, yFloor, 5.5, PAL.gold, "#FFFFFF");
+        drawRedParticle(px, py);
+      } else if (idx === 4) {
+        // 5. Little's Law & SL2(Z) Dual-Domain Bijection: u in (0,1) <-> k in (0, inf)
+        const lx = bx + bw * 0.24, rx = bx + bw * 0.76;
+        const yTop = by + 22, yBot = by + bh - 20;
+        // Left interval (0,1) in amber
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(lx, yBot);
+        ctx.lineTo(lx, yTop);
+        ctx.stroke();
+        // Right half-line (0, inf) in royal blue
+        drawArrow(rx, yBot, rx, yTop - 6, PAL.blue, 4, 10);
+        // Connecting reference flow arcs
+        [0.2, 0.35, 0.5, 0.65, 0.8].forEach((uu) => {
+          const kk = uu / (1 - uu);
+          const yL = yBot - uu * (yBot - yTop);
+          const yR = yBot - (Math.log(kk + 1) / Math.log(8)) * (yBot - yTop);
+          ctx.beginPath();
+          ctx.moveTo(lx, yL);
+          ctx.bezierCurveTo(cx, yL, cx, yR, rx, yR);
+          ctx.strokeStyle = PAL.faint;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        });
+        // Active connecting curve
+        const yL = yBot - u * (yBot - yTop);
+        const yR = yBot - Math.min(0.96, Math.max(0.04, Math.log(k + 1) / Math.log(8))) * (yBot - yTop);
+        ctx.beginPath();
+        ctx.moveTo(lx, yL);
+        ctx.bezierCurveTo(cx, yL, cx, yR, rx, yR);
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        drawDot(lx, yL, 7.5, PAL.gold, "#FFFFFF");
+        drawRedParticle(rx, yR);
+        ctx.fillStyle = PAL.gold;
+        ctx.font = "bold 13px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("φ ∈ (0,1)", lx, yBot + 16);
+        ctx.fillStyle = PAL.blue;
+        ctx.fillText("μ ∈ (0,∞)", rx, yBot + 16);
+      } else if (idx === 5) {
+        // 6. Frey-Hellegouarch Modular j-Invariant >= 1728
+        const x0 = bx + 20, x1 = bx + bw - 20, y0 = by + bh - 18, y1 = by + 18;
+        drawAxes(cx, y0, x0, x1, y1, y0 + 5, "ln k", "log j");
+        const maxLK = 1.85;
+        const mapX = (v) => cx + (v / maxLK) * (bw * 0.43);
+        const mapY = (jv) => y0 - ((Math.log10(jv) - 2.95) / 1.95) * (y0 - y1);
+        const yCM = mapY(1728);
+        // Shaded forbidden region below j = 1728
+        ctx.fillStyle = PAL.goldLight;
+        ctx.fillRect(x0, yCM, x1 - x0, y0 - yCM);
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x0, yCM);
+        ctx.lineTo(x1, yCM);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Royal blue j(E_Frey) curve
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const v = -maxLK + (2 * maxLK * i) / 100;
+          const jv = 128 * Math.pow(2 * Math.cosh(v) + 1, 3) / (Math.cosh(v) + 1);
+          const xx = mapX(v), yy = mapY(jv);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.4;
+        ctx.stroke();
+        drawDot(cx, yCM, 5.5, PAL.gold, "#FFFFFF");
+        drawRedParticle(mapX(lk), mapY(jFrey));
+        ctx.fillStyle = PAL.gold;
+        ctx.font = "bold 12px -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("1728 CM", x0 + 4, yCM - 5);
+      } else if (idx === 6) {
+        // 7. Function-Field Beal k[X]: Mason-Stothers contradiction wall
+        const x0 = bx + 26, x1 = bx + bw - 20, y0 = by + bh - 20, y1 = by + 18;
+        drawAxes(x0, y0, x0 - 6, x1, y1, y0 + 6, "deg", "");
+        // Gold forbidden region above diagonal deg(rad) = deg(c^z)
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1 + 10);
+        ctx.lineTo(x1, y0);
+        ctx.closePath();
+        ctx.fillStyle = PAL.goldLight;
+        ctx.fill();
+        // Diagonal boundary y = x (radical ceiling)
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1 + 10);
+        ctx.stroke();
+        // Blue line y = (1/3+1/4+1/5) x = 47/60 x (forced below ceiling -> contradiction!)
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y0 - 0.72 * (y0 - y1 - 10));
+        ctx.stroke();
+        // Red dot rebounding cleanly off the rigid Mason-Stothers wall at deg = 0
+        const bounce = Math.abs(Math.sin(Math.PI * tau));
+        const px = x0 + (0.06 + 0.72 * bounce) * (x1 - x0);
+        const py = y0 - (0.06 + 0.72 * bounce) * 0.72 * (y0 - y1 - 10);
+        // Contradiction vertical arrow between radical cap and required degree
+        const pyCap = y0 - (0.06 + 0.72 * bounce) * (y0 - y1 - 10);
+        ctx.strokeStyle = PAL.red;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(px, pyCap);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawRedParticle(px, py);
+        ctx.fillStyle = PAL.blue;
+        ctx.font = "bold 12px -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("deg = 0 only", x0 + 8, y1 + 14);
+      } else if (idx === 7) {
+        // 8. Proof-Collision Dual-Jaw Vise (Gen-8 Floor + AM-GM Lifted Szpiro Ceiling)
+        const x0 = bx + 26, x1 = bx + bw - 26, yTop = by + 16, yBot = by + bh - 16;
+        const squeeze = 0.5 - 0.5 * Math.cos(2 * Math.PI * tau); // 0 -> 1 -> 0
+        const floorY = yBot - (0.16 + 0.30 * squeeze) * (yBot - yTop);
+        const ceilY = yTop + (0.16 + 0.30 * squeeze) * (yBot - yTop);
+        // Lower blue hardware jaw (Gen-8 NEON 10^54)
+        ctx.fillStyle = PAL.blueFill;
+        ctx.fillRect(x0, floorY, x1 - x0, yBot - floorY);
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(x0, floorY);
+        ctx.lineTo(x1, floorY);
+        ctx.stroke();
+        // Upper gold Szpiro jaw (AM-GM 24.56x Lift -> 10^110.32)
+        ctx.fillStyle = PAL.goldFill;
+        ctx.fillRect(x0, yTop, x1 - x0, ceilY - yTop);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(x0, ceilY);
+        ctx.lineTo(x1, ceilY);
+        ctx.stroke();
+        // Closing arrows offset outward so labels remain crystal-clear
+        drawArrow(x0 + 18, yBot - 6, x0 + 18, floorY + 5, PAL.blue, 2.2, 7);
+        drawArrow(x1 - 18, yTop + 6, x1 - 18, ceilY - 5, PAL.gold, 2.2, 7);
+        ctx.fillStyle = PAL.blue;
+        ctx.font = "bold 11.5px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Gen-8 Floor (10⁵⁴)", cx + 10, yBot - 5);
+        ctx.fillStyle = PAL.gold;
+        ctx.fillText("AM–GM Szpiro (10¹¹⁰·³²)", cx - 10, yTop + 13);
+        // Red dot squeezed in the shrinking middle corridor
+        const py = (floorY + ceilY) * 0.5;
+        const px = cx + (1 - squeeze * 0.85) * 44 * Math.sin(4 * Math.PI * tau);
+        drawRedParticle(px, py);
+      } else {
+        // 9. Integer Beal Frontier over Z (Stochastic 3-Twist + Trace Density — Exact @matheorems Panel 9 Analog!)
+        const x0 = bx + 20, x1 = bx + bw - 18, y0 = by + bh - 20, y1 = by + 20;
+        drawAxes(x0, y0, x0 - 4, x1, y1, y0 + 5, "twists", "ρ");
+        const lobeFn = (s) => {
+          const g1 = Math.exp(-Math.pow((s - 0.20) / 0.085, 2));
+          const g2 = 0.92 * Math.exp(-Math.pow((s - 0.50) / 0.085, 2));
+          const g3 = 0.96 * Math.exp(-Math.pow((s - 0.80) / 0.085, 2));
+          return g1 + g2 + g3;
+        };
+        // Shaded 3-lobe density under 3 surviving non-CM twists (864a1+2, 864b1-6, 864c1+2)
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        for (let i = 0; i <= 120; i++) {
+          const s = i / 120;
+          const xx = x0 + s * (x1 - x0);
+          const yy = y0 - lobeFn(s) * (y0 - y1 - 8);
+          ctx.lineTo(xx, yy);
+        }
+        ctx.lineTo(x1, y0);
+        ctx.closePath();
+        ctx.fillStyle = PAL.blueFill;
+        ctx.fill();
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const s = i / 120;
+          const xx = x0 + s * (x1 - x0);
+          const yy = y0 - lobeFn(s) * (y0 - y1 - 8);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        // Flickering Frobenius sample dots inside the 3 twist lobes
+        const step = Math.floor(tau * 24);
+        for (let j = 0; j < 42; j++) {
+          const s = hash01(j * 17 + step * 3.1);
+          const h = hash01(j * 31 + step * 5.7) * lobeFn(s);
+          if (h > 0.06) {
+            drawDot(x0 + s * (x1 - x0), y0 - h * (y0 - y1 - 8), 2.5, PAL.blueMid);
+          }
+        }
+        // Stochastic red dot jumping between the 3 surviving non-CM twist lobes!
+        const centers = [0.20, 0.50, 0.80];
+        const chosenLobe = centers[Math.floor(hash01(step * 11.3 + 4.2) * 3)];
+        const jitterX = (hash01(step * 7.7 + 1.9) - 0.5) * 0.11;
+        const rs = Math.max(0.06, Math.min(0.94, chosenLobe + jitterX));
+        const ry = (0.18 + 0.68 * hash01(step * 19.1)) * lobeFn(rs);
+        drawRedParticle(x0 + rs * (x1 - x0), y0 - ry * (y0 - y1 - 8));
+      }
+    } else if (lineageId === "motive") {
+      // ========================================================================
+      // LINEAGE 2: FROM CARDANO'S CUBIC TO RANK-3 MOTIVES
+      // ========================================================================
+      const t = 0.08 + 0.84 * (0.5 - 0.5 * Math.cos(2 * Math.PI * tau));
+
+      if (idx === 0) {
+        // 1. Cardano Depressed Cubic m^3 - (7/48)m + 5/432 = 0
+        const x0 = bx + 18, x1 = bx + bw - 18, yTop = by + 18, yBot = by + bh - 18;
+        drawAxes(cx, cy, x0, x1, yTop, yBot, "m", "");
+        const f = (m) => m * m * m - (7 / 48) * m + 5 / 432;
+        const mapX = (m) => cx + (m / 0.58) * (bw * 0.42);
+        const mapY = (v) => cy - (v / 0.052) * (bh * 0.36);
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const m = -0.55 + (1.10 * i) / 100;
+          const xx = mapX(m), yy = mapY(f(m));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        // Three exact gold shifted roots summing to 0
+        [-5/12, 1/12, 1/3].forEach((r) => drawDot(mapX(r), cy, 5.5, PAL.gold, "#FFFFFF"));
+        const mCur = -0.48 + 0.94 * t;
+        drawRedParticle(mapX(mCur), mapY(f(mCur)));
+      } else if (idx === 1) {
+        // 2. Vieta Reciprocity g'(z1)*g'(z2) = 1 (Mobius dipole flow lines)
+        const z1x = cx - bw * 0.25, z2x = cx + bw * 0.25;
+        [-1, -0.5, 0, 0.5, 1].forEach((kArc) => {
+          ctx.beginPath();
+          ctx.moveTo(z1x, cy);
+          ctx.quadraticCurveTo(cx, cy + kArc * bh * 0.62, z2x, cy);
+          ctx.strokeStyle = kArc === -0.5 ? PAL.blue : PAL.faint;
+          ctx.lineWidth = kArc === -0.5 ? 3.2 : 1.7;
+          ctx.stroke();
+        });
+        drawDot(z1x, cy, 6.5, PAL.gold, "#FFFFFF");
+        drawDot(z2x, cy, 6.5, PAL.blue, "#FFFFFF");
+        // Red dot traveling along the bold royal-blue quadratic flow line
+        const s = t;
+        const qx = (1 - s) * (1 - s) * z1x + 2 * (1 - s) * s * cx + s * s * z2x;
+        const qy = (1 - s) * (1 - s) * cy + 2 * (1 - s) * s * (cy - 0.5 * bh * 0.62) + s * s * cy;
+        drawRedParticle(qx, qy);
+        ctx.fillStyle = PAL.header;
+        ctx.font = "italic 14px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("z₁", z1x, cy + 20);
+        ctx.fillText("z₂", z2x, cy + 20);
+      } else if (idx === 2) {
+        // 3. Euler's zeta(4) 5th-Power Lattice Density (90/pi^4 = 92.39%)
+        const pad = 22;
+        const box = Math.min(bw, bh) - pad * 2;
+        const x0 = cx - box * 0.5, y0 = cy - box * 0.5;
+        // Expanding lattice box
+        const curFrac = 0.28 + 0.72 * t;
+        const curBox = box * curFrac;
+        ctx.fillStyle = PAL.blueLight;
+        ctx.fillRect(cx - curBox * 0.5, cy - curBox * 0.5, curBox, curBox);
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.6;
+        ctx.strokeRect(cx - curBox * 0.5, cy - curBox * 0.5, curBox, curBox);
+        // Lattice grid inside (primitive blue vs non-primitive gold/gray)
+        for (let ix = -3; ix <= 3; ix++) {
+          for (let iy = -3; iy <= 3; iy++) {
+            const gx = cx + (ix / 3.4) * (box * 0.5);
+            const gy = cy + (iy / 3.4) * (box * 0.5);
+            if (Math.abs(gx - cx) <= curBox * 0.48 && Math.abs(gy - cy) <= curBox * 0.48) {
+              const prim = (Math.abs(ix) % 2 !== 0 || Math.abs(iy) % 2 !== 0);
+              drawDot(gx, gy, prim ? 3.5 : 2.5, prim ? PAL.blue : PAL.gold);
+            }
+          }
+        }
+        drawRedParticle(cx + curBox * 0.5, cy - curBox * 0.5);
+      } else if (idx === 3) {
+        // 4. Simpson H = 1 Multisection: Lobe (blue) + Seam (gold) -> Odd-harmonic wave
+        const x0 = bx + 18, x1 = bx + bw - 18;
+        drawAxes(x0, cy, x0 - 4, x1, by + 16, by + bh - 16, "θ", "");
+        const amp = bh * 0.34;
+        // Faint full wave
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const s = i / 100;
+          const xx = x0 + s * (x1 - x0);
+          const yy = cy - amp * (0.65 * Math.sin(2 * Math.PI * s) + 0.35 * Math.cos(4 * Math.PI * s));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.faint;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // Extracted odd-harmonic wave in royal blue
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const s = i / 100;
+          const xx = x0 + s * (x1 - x0);
+          const yy = cy - amp * 0.78 * Math.sin(2 * Math.PI * s);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        const px = x0 + t * (x1 - x0);
+        const pyOdd = cy - amp * 0.78 * Math.sin(2 * Math.PI * t);
+        const pyFull = cy - amp * (0.65 * Math.sin(2 * Math.PI * t) + 0.35 * Math.cos(4 * Math.PI * t));
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px, pyFull);
+        ctx.lineTo(px, pyOdd);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawDot(px, pyFull, 5, PAL.gold, "#FFFFFF");
+        drawRedParticle(px, pyOdd);
+      } else if (idx === 4) {
+        // 5. Clausen's Square Lift: [2F1]^2 = 3F2
+        const x0 = bx + 22, x1 = bx + bw - 18, y0 = by + bh - 20, y1 = by + 18;
+        drawAxes(x0, y0, x0 - 4, x1, y1, y0 + 5, "z", "");
+        const f21 = (z) => 1 + (1/13) * z + 0.045 * z * z + 0.028 * z * z * z;
+        const mapX = (z) => x0 + z * (x1 - x0);
+        const mapY = (v) => y0 - ((v - 0.92) / 0.56) * (y0 - y1);
+        // Gold 2F1 curve
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const z = (i / 80) * 0.92;
+          const xx = mapX(z), yy = mapY(f21(z));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        // Royal blue 3F2 = [2F1]^2 curve
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const z = (i / 80) * 0.92;
+          const v = f21(z);
+          const xx = mapX(z), yy = mapY(v * v);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.4;
+        ctx.stroke();
+        const v1 = f21(t);
+        const px = mapX(t), py1 = mapY(v1), py2 = mapY(v1 * v1);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(px, py1);
+        ctx.lineTo(px, py2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        drawDot(px, py1, 5.5, PAL.gold, "#FFFFFF");
+        drawRedParticle(px, py2);
+      } else if (idx === 5) {
+        // 6. Dirichlet Class Number h(Z[omega]) = 1 on Eisenstein cube roots
+        const R = Math.min(bw, bh) * 0.37;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        // Equilateral triangle at 1, omega, omega^2
+        ctx.beginPath();
+        for (let j = 0; j < 3; j++) {
+          const a = (j * 2 * Math.PI) / 3;
+          const vx = cx + R * Math.cos(a), vy = cy - R * Math.sin(a);
+          if (j === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = PAL.goldLight;
+        ctx.fill();
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        for (let j = 0; j < 3; j++) {
+          const a = (j * 2 * Math.PI) / 3;
+          drawDot(cx + R * Math.cos(a), cy - R * Math.sin(a), 5.5, PAL.blue, "#FFFFFF");
+        }
+        const orbAng = 2 * Math.PI * tau;
+        drawRedParticle(cx + R * Math.cos(orbAng), cy - R * Math.sin(orbAng));
+      } else if (idx === 6) {
+        // 7. Picard-Fuchs ODE MUM(0) Concentric Monodromy Wavefronts (mirroring @matheorems Panel 7!)
+        const maxR = Math.min(bw, bh) * 0.42;
+        for (let kRing = 1; kRing <= 5; kRing++) {
+          const r = (kRing / 5) * maxR;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.strokeStyle = kRing === 5 ? PAL.gold : PAL.blue;
+          ctx.lineWidth = kRing === 5 ? 3.2 : 2.1;
+          ctx.stroke();
+        }
+        // Orthogonal continuation ray + red dot expanding from MUM(0) toward t = 1
+        const rayAng = -Math.PI * 0.28;
+        const rr = (0.14 + 0.84 * t) * maxR;
+        const px = cx + rr * Math.cos(rayAng), py = cy + rr * Math.sin(rayAng);
+        ctx.strokeStyle = PAL.red;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        drawDot(cx, cy, 4.5, PAL.header);
+        drawRedParticle(px, py);
+      } else if (idx === 7) {
+        // 8. PWZ Planck Thermal Corridor: K = 0.789216 < (G(t)-1)/mu(t) < 187/216
+        const x0 = bx + 20, x1 = bx + bw - 18, y0 = by + bh - 18, y1 = by + 18;
+        drawAxes(x0, y0, x0 - 4, x1, y1, y0 + 5, "t", "");
+        const yLow = y0 - 0.25 * (y0 - y1);
+        const yHigh = y0 - 0.82 * (y0 - y1);
+        // Shaded trapped thermal corridor
+        ctx.fillStyle = PAL.blueFill;
+        ctx.fillRect(x0, yHigh, x1 - x0, yLow - yHigh);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(x0, yHigh); ctx.lineTo(x1, yHigh);
+        ctx.moveTo(x0, yLow);  ctx.lineTo(x1, yLow);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Smooth exact ratio curve descending monotonically from 187/216 to K
+        const ratioAt = (tt) => {
+          let G = 1, term = 1;
+          for (let m = 1; m <= 60; m++) {
+            term *= ((m - 1/3) * (m - 1/12) * (m + 5/12)) / (m * m * m) * tt;
+            G += term;
+          }
+          return (G - 1) / (tt / (1 - tt));
+        };
+        const Klow = 0.789216465, Khigh = 187 / 216;
+        const mapY = (val) => yLow - ((val - Klow) / (Khigh - Klow)) * (yLow - yHigh);
+        ctx.beginPath();
+        for (let i = 1; i <= 90; i++) {
+          const tt = 0.02 + 0.94 * (i / 90);
+          const xx = x0 + tt * (x1 - x0);
+          const yy = mapY(ratioAt(tt));
+          if (i === 1) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        drawRedParticle(x0 + t * (x1 - x0), mapY(ratioAt(t)));
+        ctx.fillStyle = PAL.gold;
+        ctx.font = "bold 11px -apple-system, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("187/216", x1 - 2, yHigh - 5);
+        ctx.fillText("K = 0.7892", x1 - 2, yLow + 13);
+      } else {
+        // 9. Rank-3 Frobenius Trace Density (Stochastic mod-13 Distribution — Open Automorphy)
+        const x0 = bx + 20, x1 = bx + bw - 18, y0 = by + bh - 20, y1 = by + 20;
+        drawAxes(x0, y0, x0 - 4, x1, y1, y0 + 5, "a_q", "ρ");
+        const fn = (s) => 0.85 * Math.exp(-Math.pow((s - 0.22)/0.11, 2)) + 1.0 * Math.exp(-Math.pow((s - 0.52)/0.10, 2)) + 0.82 * Math.exp(-Math.pow((s - 0.80)/0.10, 2));
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        for (let i = 0; i <= 120; i++) {
+          const s = i / 120;
+          ctx.lineTo(x0 + s * (x1 - x0), y0 - fn(s) * (y0 - y1 - 8));
+        }
+        ctx.lineTo(x1, y0);
+        ctx.closePath();
+        ctx.fillStyle = PAL.blueFill;
+        ctx.fill();
+        ctx.beginPath();
+        for (let i = 0; i <= 120; i++) {
+          const s = i / 120;
+          const xx = x0 + s * (x1 - x0), yy = y0 - fn(s) * (y0 - y1 - 8);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        const step = Math.floor(tau * 24);
+        for (let j = 0; j < 40; j++) {
+          const s = hash01(j * 13 + step * 4.3);
+          const h = hash01(j * 29 + step * 6.1) * fn(s);
+          if (h > 0.06) drawDot(x0 + s * (x1 - x0), y0 - h * (y0 - y1 - 8), 2.5, PAL.blueMid);
+        }
+        const lobes = [0.22, 0.52, 0.80];
+        const rs = Math.max(0.06, Math.min(0.94, lobes[Math.floor(hash01(step * 9.7 + 2.3) * 3)] + (hash01(step * 5.3) - 0.5) * 0.12));
+        const ry = (0.15 + 0.70 * hash01(step * 17.7)) * fn(rs);
+        drawRedParticle(x0 + rs * (x1 - x0), y0 - ry * (y0 - y1 - 8));
+      }
+    } else {
+      // ========================================================================
+      // LINEAGE 3: FROM MOBIUS CLOCKS TO THE CRITICAL LINE (RIEMANN HYPOTHESIS)
+      // ========================================================================
+      const sPhase = 0.5 - 0.5 * Math.cos(2 * Math.PI * tau);
+      const gamma = 14.1347 + 18.80 * sPhase;
+      const rPerturb = 1 + 0.36 * Math.sin(2 * Math.PI * tau); // probes off-line vs on-line
+
+      if (idx === 0) {
+        // 1. Cardano-Jensen Degree-3 Hyperbolic Cubic (3 real roots, Delta_3 > 0)
+        const x0 = bx + 18, x1 = bx + bw - 18, yTop = by + 18, yBot = by + bh - 18;
+        drawAxes(cx, cy, x0, x1, yTop, yBot, "Y", "");
+        const p = -(0.35 + 0.25 * sPhase);
+        const q = 0.08 * Math.sin(2 * Math.PI * tau);
+        const f = (Y) => Y * Y * Y + p * Y + q;
+        const mapX = (Y) => cx + (Y / 1.15) * (bw * 0.42);
+        const mapY = (v) => cy - (v / 0.55) * (bh * 0.38);
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const Y = -1.1 + (2.2 * i) / 100;
+          const xx = mapX(Y), yy = mapY(f(Y));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        // Find & draw real roots via simple sign scan
+        const roots = [];
+        for (let i = 0; i < 200; i++) {
+          const a = -1.1 + (2.2 * i) / 200, b = -1.1 + (2.2 * (i + 1)) / 200;
+          if (f(a) * f(b) <= 0) roots.push(0.5 * (a + b));
+        }
+        roots.forEach((rt, ri) => {
+          if (ri === 1) drawRedParticle(mapX(rt), cy);
+          else drawDot(mapX(rt), cy, 6, PAL.gold, "#FFFFFF");
+        });
+      } else if (idx === 1) {
+        // 2. Euler Product Convergent Half-Plane Re(s) > 1
+        const x0 = bx + 18, x1 = bx + bw - 18, yTop = by + 16, yBot = by + bh - 18;
+        const xOne = cx - 10;
+        ctx.fillStyle = PAL.blueLight;
+        ctx.fillRect(xOne, yTop, x1 - xOne, yBot - yTop);
+        drawAxes(bx + 36, cy, x0, x1, yTop, yBot, "σ", "t");
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(xOne, yTop);
+        ctx.lineTo(xOne, yBot);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Orbit inside Re(s) > 1
+        const ox = xOne + (x1 - xOne) * 0.52, oy = cy;
+        const rx = (x1 - xOne) * 0.30, ry = (yBot - yTop) * 0.32;
+        ctx.beginPath();
+        ctx.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        const a = 2 * Math.PI * tau;
+        drawRedParticle(ox + rx * Math.cos(a), oy + ry * Math.sin(a));
+        ctx.fillStyle = PAL.gold;
+        ctx.font = "bold 11px -apple-system, sans-serif";
+        ctx.textAlign = "left";
+        ctx.fillText("σ = 1", xOne + 6, yTop + 13);
+      } else if (idx === 2) {
+        // 3. Simpson Strip Filter eta(1/2 + i*gamma) spiral passing through 0 at zeros
+        const R = Math.min(bw, bh) * 0.38;
+        drawAxes(cx, cy, bx + 20, bx + bw - 20, by + 18, by + bh - 18, "Re", "Im");
+        ctx.beginPath();
+        for (let i = 0; i <= 180; i++) {
+          const p = (i / 180) * 2 * Math.PI;
+          const rad = R * Math.abs(Math.sin(1.5 * p));
+          const xx = cx + rad * Math.cos(2 * p);
+          const yy = cy - rad * Math.sin(2 * p);
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+        drawDot(cx, cy, 5.5, PAL.gold, "#FFFFFF");
+        const pCur = tau * 2 * Math.PI;
+        const rCur = R * Math.abs(Math.sin(1.5 * pCur));
+        drawRedParticle(cx + rCur * Math.cos(2 * pCur), cy - rCur * Math.sin(2 * pCur));
+      } else if (idx === 3) {
+        // 4. Argand Critical Clock: |g(s)| = 1 <=> Re(s) = 1/2
+        const R = Math.min(bw, bh) * 0.38;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = PAL.blueLight;
+        ctx.fill();
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        // Angle wedge on unit rim (scaled nicely for visibility)
+        const ang = 0.22 + 2.35 * (1 - sPhase);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R, -ang, 0);
+        ctx.closePath();
+        ctx.fillStyle = PAL.goldFill;
+        ctx.fill();
+        const px = cx + R * Math.cos(ang), py = cy - R * Math.sin(ang);
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(px, py);
+        ctx.stroke();
+        drawDot(cx + R, cy, 5, PAL.gold, "#FFFFFF");
+        drawRedParticle(px, py);
+        ctx.fillStyle = PAL.header;
+        ctx.font = "italic 13px Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText("+1", cx + R + 5, cy + 4);
+      } else if (idx === 4) {
+        // 5. Eisenstein Order-3 SL2(Z) Symmetry: M_g^3 = -I (120-degree orbit)
+        const R = Math.min(bw, bh) * 0.37;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        const baseA = 2 * Math.PI * tau;
+        ctx.beginPath();
+        for (let j = 0; j < 3; j++) {
+          const a = baseA + (j * 2 * Math.PI) / 3;
+          const vx = cx + R * Math.cos(a), vy = cy - R * Math.sin(a);
+          if (j === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = PAL.goldLight;
+        ctx.fill();
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+        for (let j = 1; j < 3; j++) {
+          const a = baseA + (j * 2 * Math.PI) / 3;
+          drawDot(cx + R * Math.cos(a), cy - R * Math.sin(a), 6, PAL.blue, "#FFFFFF");
+        }
+        drawRedParticle(cx + R * Math.cos(baseA), cy - R * Math.sin(baseA));
+      } else if (idx === 5) {
+        // 6. Riemann Functional Circle Inversion: g(1-s)*g(s) = 1
+        const R = Math.min(bw, bh) * 0.31;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fillStyle = PAL.blueLight;
+        ctx.fill();
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        // Animated reciprocal test pair (r and 1/r) collapsing cleanly onto r = 1!
+        const ang = -Math.PI * 0.25 + 0.55 * Math.sin(2 * Math.PI * tau);
+        const rIn = 1 / Math.max(1, rPerturb > 1 ? rPerturb : 1 / Math.max(0.68, rPerturb));
+        const rOut = 1 / rIn;
+        const xIn = cx + R * rIn * Math.cos(ang), yIn = cy + R * rIn * Math.sin(ang);
+        const xOut = cx + R * Math.min(1.42, rOut) * Math.cos(ang), yOut = cy + R * Math.min(1.42, rOut) * Math.sin(ang);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(xOut, yOut);
+        ctx.stroke();
+        drawDot(xIn, yIn, 6, PAL.gold, "#FFFFFF");
+        drawDot(xOut, yOut, 6, PAL.gold, "#FFFFFF");
+        drawRedParticle(cx + R * Math.cos(ang), cy + R * Math.sin(ang));
+      } else if (idx === 6) {
+        // 7. EOQ Joukowsky Blow-Up J(r) = (r + 1/r)/2 > 1
+        const x0 = bx + 20, x1 = bx + bw - 20, y0 = by + bh - 18, y1 = by + 18;
+        drawAxes(cx, y0, x0, x1, y1, y0 + 5, "ln r", "J(r)");
+        const maxLR = 1.25;
+        const mapX = (v) => cx + (v / maxLR) * (bw * 0.42);
+        const mapY = (jv) => y0 - ((jv - 0.75) / 1.35) * (y0 - y1);
+        const yOne = mapY(1.0);
+        ctx.fillStyle = PAL.goldLight;
+        ctx.fillRect(x0, yOne, x1 - x0, y0 - yOne);
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x0, yOne); ctx.lineTo(x1, yOne);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        for (let i = 0; i <= 100; i++) {
+          const v = -maxLR + (2 * maxLR * i) / 100;
+          const xx = mapX(v), yy = mapY(Math.cosh(v));
+          if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+        }
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        // Off-line gold ghost climbing instability wall; red dot pinned at r = 1!
+        const lr = 0.88 * Math.sin(2 * Math.PI * tau);
+        drawDot(mapX(lr), mapY(Math.cosh(lr)), 6.5, PAL.gold, "#FFFFFF");
+        drawRedParticle(cx, yOne);
+      } else if (idx === 7) {
+        // 8. Zagier-Sarnak Horocycle on SL2(Z)\H Fundamental Domain
+        const x0 = bx + 20, x1 = bx + bw - 20, yBot = by + bh - 18, yTop = by + 16;
+        const halfW = bw * 0.25;
+        const arcR = halfW * 2;
+        // Fundamental domain |z| >= 1, |Re z| <= 1/2
+        ctx.beginPath();
+        ctx.moveTo(cx - halfW, yTop);
+        ctx.lineTo(cx - halfW, yBot - Math.sqrt(3) * halfW * 0.5);
+        ctx.arc(cx, yBot, halfW * 1.15, Math.PI * 0.67, Math.PI * 0.33, true);
+        ctx.lineTo(cx + halfW, yTop);
+        ctx.closePath();
+        ctx.fillStyle = PAL.blueLight;
+        ctx.fill();
+        ctx.strokeStyle = PAL.blue;
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+        // Descending horocycle y = const folding smoothly across modular boundary
+        const hy = yTop + 18 + sPhase * (yBot - yTop - 64);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(cx - halfW, hy);
+        ctx.lineTo(cx + halfW, hy);
+        ctx.stroke();
+        const hx = cx + halfW * 0.86 * Math.sin(4 * Math.PI * tau);
+        drawRedParticle(hx, hy);
+      } else {
+        // 9. Open Mertens Critical-Strip Fluctuation Horizon (Exact Panel 9 Stochastic Analog!)
+        const x0 = bx + 20, x1 = bx + bw - 18, yTop = by + 18, yBot = by + bh - 18;
+        drawAxes(x0, cy, x0 - 4, x1, yTop, yBot, "X", "M");
+        const env = (s) => (bh * 0.38) * Math.sqrt(s);
+        // Shaded +/- sqrt(X) RH envelope
+        ctx.beginPath();
+        ctx.moveTo(x0, cy);
+        for (let i = 0; i <= 90; i++) {
+          const s = i / 90;
+          ctx.lineTo(x0 + s * (x1 - x0), cy - env(s));
+        }
+        for (let i = 90; i >= 0; i--) {
+          const s = i / 90;
+          ctx.lineTo(x0 + s * (x1 - x0), cy + env(s));
+        }
+        ctx.closePath();
+        ctx.fillStyle = PAL.blueFill;
+        ctx.fill();
+        // Envelope curves
+        [-1, 1].forEach((sgn) => {
+          ctx.beginPath();
+          for (let i = 0; i <= 90; i++) {
+            const s = i / 90;
+            const xx = x0 + s * (x1 - x0), yy = cy + sgn * env(s);
+            if (i === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+          }
+          ctx.strokeStyle = PAL.blue;
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+        });
+        // Flickering Mertens partial-sum sample dots
+        const step = Math.floor(tau * 24);
+        for (let j = 1; j <= 36; j++) {
+          const s = j / 36;
+          const mVal = (hash01(j * 19.3 + step * 2.7) * 2 - 1) * 0.78 * env(s);
+          drawDot(x0 + s * (x1 - x0), cy + mVal, 2.5, PAL.blueMid);
+        }
+        // Stochastic crimson dot jumping inside the unresolved critical-strip envelope
+        const rs = 0.22 + 0.72 * hash01(step * 13.7 + 1.1);
+        const rm = (hash01(step * 23.1 + 5.5) * 2 - 1) * 0.74 * env(rs);
+        drawRedParticle(x0 + rs * (x1 - x0), cy + rm);
+      }
+    }
+    ctx.restore();
+  }
+
+  // ============================================================================
+  // MASTER 3x3 CARD RENDERER
+  // ============================================================================
+  let currentLineageIdx = 0;
+  let selectedPanelIdx = 0;
+  let playing = true;
+  let speed = 1.0;
+  let tau = 0.0;
+  let lastTs = null;
+
+  // Store cell bounds for hit-testing clicks
+  const cellRects = [];
+
+  function renderFrame() {
+    const lin = LINEAGES[currentLineageIdx];
+
+    // Pure white crisp paper card (faithful to @matheorems)
+    ctx.fillStyle = PAL.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle outer border
+    ctx.strokeStyle = PAL.cardBorder;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(1.5, 1.5, W - 3, H - 3);
+
+    // Header Title + Emblem
+    ctx.fillStyle = PAL.header;
+    ctx.font = "700 42px -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(lin.cardHeader, W * 0.47, 74);
+    drawEmblem(W - 88, 72);
+
+    // 3 x 3 Grid Geometry
+    const padX = 44, topY = 136, botPad = 36;
+    const cellW = (W - padX * 2) / 3;
+    const cellH = (H - topY - botPad) / 3;
+    cellRects.length = 0;
+
+    for (let i = 0; i < 9; i++) {
+      const col = i % 3;
+      const row = Math.floor(i / 3);
+      const x = padX + col * cellW;
+      const y = topY + row * cellH;
+      cellRects.push({ x, y, w: cellW, h: cellH, idx: i });
+
+      // Subtle highlight ring if user selected this panel
+      if (i === selectedPanelIdx) {
+        ctx.fillStyle = "rgba(29, 78, 137, 0.045)";
+        ctx.strokeStyle = "rgba(29, 78, 137, 0.30)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(x + 6, y + 4, cellW - 12, cellH - 10, 14);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      const p = lin.panels[i];
+      // Crimson Panel Title
+      ctx.fillStyle = PAL.title;
+      ctx.font = "700 22.5px -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(p.title, x + cellW * 0.5, y + 36);
+
+      // Muted Chronological Year
+      ctx.fillStyle = PAL.year;
+      ctx.font = "500 17.5px -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif";
+      ctx.fillText(p.year, x + cellW * 0.5, y + 60);
+
+      // Diagram Box
+      const dx = x + 22, dy = y + 74, dw = cellW - 44, dh = cellH - 144;
+      drawPanelDiagram(lin.id, i, dx, dy, dw, dh, tau);
+
+      // Crisp Black Serif Equation Underneath
+      ctx.fillStyle = PAL.eq;
+      ctx.font = "italic 19.5px Georgia, 'Times New Roman', serif";
+      ctx.textAlign = "center";
+      ctx.fillText(p.eq, x + cellW * 0.5, y + cellH - 28);
+    }
+
+    // Update live HUD readouts
+    document.getElementById("timeLabel").textContent = `${(tau * 10).toFixed(2)} / 10s`;
+    document.getElementById("scrubber").value = Math.round(tau * 1000);
+    const readouts = lin.liveReadout(tau);
+    document.getElementById("liveStateStrip").innerHTML = readouts.map((r) => `<span>${r}</span>`).join("");
+  }
+
+  // ============================================================================
+  // UI STATE & EVENT HANDLERS
+  // ============================================================================
+  function syncUI() {
+    const lin = LINEAGES[currentLineageIdx];
+    const p = lin.panels[selectedPanelIdx];
+
+    // Tabs
+    const tabsEl = document.getElementById("tabs");
+    tabsEl.innerHTML = "";
+    LINEAGES.forEach((item, i) => {
+      const btn = document.createElement("button");
+      const active = i === currentLineageIdx;
+      btn.className = active
+        ? "px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition"
+        : "px-3.5 py-2 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer transition";
+      btn.textContent = item.tabLabel;
+      btn.onclick = () => {
+        currentLineageIdx = i;
+        selectedPanelIdx = 0;
+        syncUI();
+        renderFrame();
+      };
+      tabsEl.appendChild(btn);
+    });
+
+    document.getElementById("lineageBadge").textContent = lin.badge;
+    document.getElementById("spanAge").textContent = lin.spanAge;
+    document.getElementById("lineageHeadline").textContent = lin.headline;
+    document.getElementById("lineageStory").textContent = lin.story;
+
+    document.getElementById("panelNumBadge").textContent = `Panel ${selectedPanelIdx + 1} / 9`;
+    document.getElementById("panelTitle").textContent = p.title;
+    document.getElementById("panelYear").textContent = p.year;
+    document.getElementById("panelEq").textContent = p.eq;
+    document.getElementById("panelDesc").textContent = p.desc;
+    document.getElementById("panelLean").textContent = p.lean;
+    document.getElementById("panelGap").textContent = p.gap;
+
+    const pBtns = document.getElementById("panelButtons");
+    pBtns.innerHTML = "";
+    lin.panels.forEach((panel, idx) => {
+      const b = document.createElement("button");
+      const active = idx === selectedPanelIdx;
+      b.className = active
+        ? "px-2 py-1.5 rounded-md text-[11px] font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] text-left truncate cursor-pointer"
+        : "px-2 py-1.5 rounded-md text-[11px] font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-left truncate cursor-pointer";
+      b.textContent = `${idx + 1}. ${panel.title}`;
+      b.onclick = () => {
+        selectedPanelIdx = idx;
+        syncUI();
+        renderFrame();
+      };
+      pBtns.appendChild(b);
+    });
+  }
+
+  canvas.addEventListener("click", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) * (W / rect.width);
+    const sy = (e.clientY - rect.top) * (H / rect.height);
+    for (const c of cellRects) {
+      if (sx >= c.x && sx <= c.x + c.w && sy >= c.y && sy <= c.y + c.h) {
+        selectedPanelIdx = c.idx;
+        syncUI();
+        renderFrame();
+        break;
+      }
+    }
+  });
+
+  document.getElementById("btnPlay").addEventListener("click", () => {
+    playing = !playing;
+    document.getElementById("btnPlay").textContent = playing ? "Pause" : "Play";
+    lastTs = null;
+  });
+
+  document.getElementById("scrubber").addEventListener("input", (e) => {
+    tau = Number(e.target.value) / 1000;
+    renderFrame();
+  });
+
+  document.getElementById("speedSelect").addEventListener("change", (e) => {
+    speed = Number(e.target.value);
+  });
+
+  // Live 10-second WebM export right from the browser canvas
+  document.getElementById("btnRecord").addEventListener("click", () => {
+    const btn = document.getElementById("btnRecord");
+    if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+      btn.textContent = "Use MP4 files in Workspace";
+      return;
+    }
+    const prevSel = selectedPanelIdx;
+    selectedPanelIdx = -1; // Hide selection box during recording
+    tau = 0;
+    playing = true;
+    speed = 1.0;
+    btn.disabled = true;
+    btn.textContent = "Recording 10s...";
+    const stream = canvas.captureStream(60);
+    const chunks = [];
+    const rec = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9" });
+    rec.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+    rec.onstop = () => {
+      const blob = new Blob(chunks, { type: "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `SVH_Nine_Theories_${LINEAGES[currentLineageIdx].id}_10s.webm`;
+      a.click();
+      selectedPanelIdx = prevSel;
+      btn.disabled = false;
+      btn.textContent = "Record 10s WebM Loop";
+    };
+    rec.start();
+    setTimeout(() => rec.stop(), 10000);
+  });
+
+  function tick(ts) {
+    if (playing) {
+      if (lastTs !== null) {
+        const dt = (ts - lastTs) / 1000;
+        tau = (tau + (dt * speed) / 10.0) % 1.0;
+      }
+      lastTs = ts;
+      renderFrame();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  window.addEventListener("themechange", renderFrame);
+  syncUI();
+  renderFrame();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

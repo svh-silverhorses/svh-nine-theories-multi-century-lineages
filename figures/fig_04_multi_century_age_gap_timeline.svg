@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660">
+  <rect width="100%" height="100%" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="0" y="0" width="1120" height="82" rx="16" fill="#0F172A"/>
+  <rect x="0" y="64" width="1120" height="18" fill="#0F172A"/>
+  <text x="32" y="36" fill="#F8FAFC" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="700">Verbatim Multi-Century Symbol Survivals Inside the 104/104 SVH Corpus (1545–2026)</text>
+  <text x="32" y="62" fill="#94A3B8" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="500">Years elapsed between historical origin and modern frontier equation — benchmarked against Hamilton (1834) to Schrodinger (1926) = 92 yrs</text>
+  <line x1="395.0" y1="104" x2="395.0" y2="602" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="395.0" y="620" fill="#475569" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">0 yrs</text>
+  <line x1="507.0" y1="104" x2="507.0" y2="602" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="507.0" y="620" fill="#475569" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">100 yrs</text>
+  <line x1="619.0" y1="104" x2="619.0" y2="602" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="619.0" y="620" fill="#475569" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">200 yrs</text>
+  <line x1="731.0" y1="104" x2="731.0" y2="602" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="731.0" y="620" fill="#475569" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">300 yrs</text>
+  <line x1="843.0" y1="104" x2="843.0" y2="602" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="843.0" y="620" fill="#475569" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">400 yrs</text>
+  <line x1="955.0" y1="104" x2="955.0" y2="602" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="955.0" y="620" fill="#475569" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">500 yrs</text>
+  <line x1="498.0" y1="100" x2="498.0" y2="602" stroke="#C88A2E" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="498.0" y="94" fill="#B45309" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">92 yrs (Hamilton H)</text>
+  <rect x="20" y="112" width="1080" height="36" rx="6" fill="#F8FAFC"/>
+  <text x="381" y="134" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Cardano Depressed Cubic → Rank-3 ₃F₂ Motive</text>
+  <rect x="395" y="119" width="538.7" height="22" rx="5" fill="#1D4E89"/>
+  <text x="941.7" y="134" fill="#1D4E89" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">481 yrs (1545 → 2026)</text>
+  <rect x="20" y="152" width="1080" height="36" rx="6" fill="#FFFFFF"/>
+  <text x="381" y="174" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Cardano Shift → GORZ Degree-3 Jensen (RH)</text>
+  <rect x="395" y="159" width="530.9" height="22" rx="5" fill="#0F766E"/>
+  <text x="933.9" y="174" fill="#0F766E" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">474 yrs (1545 → 2019)</text>
+  <rect x="20" y="192" width="1080" height="36" rx="6" fill="#F8FAFC"/>
+  <text x="381" y="214" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Vieta Reciprocity → Argand Clock g′(z₁)g′(z₂)=1</text>
+  <rect x="395" y="199" width="460.3" height="22" rx="5" fill="#1D4E89"/>
+  <text x="863.3" y="214" fill="#1D4E89" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">411 yrs (1615 → 2026)</text>
+  <rect x="20" y="232" width="1080" height="36" rx="6" fill="#FFFFFF"/>
+  <text x="381" y="254" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Euler ζ(4) → Fifth-Power Clock Density</text>
+  <rect x="395" y="239" width="327.0" height="22" rx="5" fill="#1D4E89"/>
+  <text x="730.0" y="254" fill="#1D4E89" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">292 yrs (1734 → 2026)</text>
+  <rect x="20" y="272" width="1080" height="36" rx="6" fill="#F8FAFC"/>
+  <text x="381" y="294" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Simpson Multisection → H=1 Filter &amp; η(s)</text>
+  <rect x="395" y="279" width="299.0" height="22" rx="5" fill="#0F766E"/>
+  <text x="702.0" y="294" fill="#0F766E" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">267 yrs (1759 → 2026)</text>
+  <rect x="20" y="312" width="1080" height="36" rx="6" fill="#FFFFFF"/>
+  <text x="381" y="334" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Clausen Square Lift → ₂F₁² = ₃F₂ Motive</text>
+  <rect x="395" y="319" width="221.8" height="22" rx="5" fill="#1D4E89"/>
+  <text x="624.8" y="334" fill="#1D4E89" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">198 yrs (1828 → 2026)</text>
+  <rect x="20" y="352" width="1080" height="36" rx="6" fill="#F8FAFC"/>
+  <text x="381" y="374" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Cauchy Weighted AM–GM → Beal Szpiro 10¹¹⁰·³²</text>
+  <rect x="395" y="359" width="192.6" height="22" rx="5" fill="#B91C1C"/>
+  <text x="595.6" y="374" fill="#B91C1C" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">172 yrs (1821 → 1993)</text>
+  <rect x="20" y="392" width="1080" height="36" rx="6" fill="#FFFFFF"/>
+  <text x="381" y="414" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Eisenstein Order-3 Poly → Li RH Matrix M_g</text>
+  <rect x="395" y="399" width="171.4" height="22" rx="5" fill="#0F766E"/>
+  <text x="574.4" y="414" fill="#0F766E" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">153 yrs (1844 → 1997)</text>
+  <rect x="20" y="432" width="1080" height="36" rx="6" fill="#F8FAFC"/>
+  <text x="381" y="454" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Eisenstein Norm N(a−bω) → Beal Frey c₄</text>
+  <rect x="395" y="439" width="166.9" height="22" rx="5" fill="#B91C1C"/>
+  <text x="569.9" y="454" fill="#B91C1C" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">149 yrs (1844 → 1993)</text>
+  <rect x="20" y="472" width="1080" height="36" rx="6" fill="#FEF3C7"/>
+  <text x="381" y="494" fill="#92400E" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="end">Benchmark: Hamilton H → Schrödinger Ĥψ = Eψ</text>
+  <rect x="395" y="479" width="103.0" height="22" rx="5" fill="#C88A2E"/>
+  <text x="506.0" y="494" fill="#C88A2E" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">92 yrs (1834 → 1926)</text>
+  <rect x="20" y="512" width="1080" height="36" rx="6" fill="#F8FAFC"/>
+  <text x="381" y="534" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Harris EOQ J(r) → Off-Line RH Li Blow-Up</text>
+  <rect x="395" y="519" width="94.1" height="22" rx="5" fill="#0F766E"/>
+  <text x="497.1" y="534" fill="#0F766E" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">84 yrs (1913 → 1997)</text>
+  <rect x="20" y="552" width="1080" height="36" rx="6" fill="#FFFFFF"/>
+  <text x="381" y="574" fill="#0F172A" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="end">Harris EOQ J(k) → Beal Frey j(E) ≥ 1728</text>
+  <rect x="395" y="559" width="89.6" height="22" rx="5" fill="#B91C1C"/>
+  <text x="492.6" y="574" fill="#B91C1C" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="700">80 yrs (1913 → 1993)</text>
+  <rect x="32" y="624" width="14" height="14" rx="3" fill="#B91C1C"/>
+  <text x="52" y="636" fill="#1E293B" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600">Lineage 1: Beal's Conjecture</text>
+  <rect x="245" y="624" width="14" height="14" rx="3" fill="#1D4E89"/>
+  <text x="265" y="636" fill="#1E293B" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600">Lineage 2: Rank-3 Motives</text>
+  <rect x="455" y="624" width="14" height="14" rx="3" fill="#0F766E"/>
+  <text x="475" y="636" fill="#1E293B" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600">Lineage 3: Riemann Critical Line</text>
+  <rect x="705" y="624" width="14" height="14" rx="3" fill="#C88A2E"/>
+  <text x="725" y="636" fill="#92400E" font-family="-apple-system, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="700">Reference Benchmark (Hamilton 1834 to Schrodinger 1926)</text>
+</svg>
