@@ -1,5 +1,6 @@
 # One Red Dot Seen by Nine Theories — Three Lean 4-Verified Multi-Century SVH Lineages (1545–2026)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25640972.svg)](https://doi.org/10.5281/zenodo.25640972)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![Verification](https://img.shields.io/badge/Panel%20Verification-27%2F27%20PASS-059669)](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv)
 [![SVH Ecosystem](https://img.shields.io/badge/SVH%20Ecosystem-104%2F104%20Verified-1D4E89)](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/blob/main/THEOREM_CENSUS.md)
@@ -9,6 +10,7 @@
 **SVH ✧ Silver Horses — ⚜ The Philosophers**  
 **Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
 **Date:** December 25, 2026  
+**Permanent Zenodo DOI (This Monograph):** [`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)  
 **Companion SVH Repositories & Zenodo DOIs:**  
 Unified Synthesis [`svh-beal-hypergeometric-synthesis`](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis) ([`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205)) &nbsp;|&nbsp; Unified Textbook [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook) ([`10.5281/zenodo.25589062`](https://doi.org/10.5281/zenodo.25589062)) &nbsp;|&nbsp; Comparative Atlas [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas) ([`10.5281/zenodo.25589549`](https://doi.org/10.5281/zenodo.25589549)) &nbsp;|&nbsp; Foundations [`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture) ([`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123))
 
