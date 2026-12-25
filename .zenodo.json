@@ -1,0 +1,57 @@
+{
+  "title": "One Red Dot Seen by Nine Theories: Three Lean 4-Verified Multi-Century Symbol Lineages (1545–2026) Linking Classical Algebra and Operations Laws to Beal's Conjecture, Rank-3 Motives, and the Riemann Hypothesis",
+  "description": "Research monograph, 27/27 machine-verified panel ledger, interactive 60fps HTML5 studio, native macOS Swift renderer, and three 1080x1350 60fps H.264 synchronized looping animations tracing three complete nine-theory lineages (1545-2026) discovered across the audited 104/104 SVH ecosystem (85 Lean 4 + Mathlib4 theorems with zero sorryAx + 19 exact-Q PWZ/DLMF certificates). Demonstrates ten verbatim multi-century symbol survivals ranging from 80 to 481 years (benchmarked against Hamilton's 1834 H to Schrodinger's 1926 wave equation = 92 years): (1) Lineage 1 (Beal's Conjecture, 1806-2026) carrying Cauchy's 1821 weighted AM-GM (172 yrs older than Beal 1993, lifting our K=8 Szpiro Proof-Collision ceiling to 10^110.32), Eisenstein's 1844 norm (149 yrs older, inside Frey's c_4 = 16Q), Harris's 1913 factory EOQ sensitivity J(k) (80 yrs older, verbatim inside j(E_Frey) = 128(2J+1)^3/(J+1) >= 1728), and Little's Law SL2(Z) duality into the open three-twist integer Beal frontier; (2) Lineage 2 (Rank-3 Hypergeometric Motives, 1545-2026) carrying Cardano's 1545 depressed cubic (481 yrs older, matching NIST DLMF 16.2 excess s = -1), Vieta's 1615 reciprocity (411 yrs), Euler's 1734 zeta(4) (292 yrs), Simpson's 1759 multisection (267 yrs), Clausen's 1828 square lift (198 yrs), and Dirichlet's 1839 class number into the open mod-13 Rank-3 automorphy frontier; and (3) Lineage 3 (Riemann Critical Line, 1545-2026) carrying Cardano's 1545 shift (474 yrs older than Griffin-Ono-Rolen-Zagier 2019), Eisenstein's 1844 order-3 polynomial M_g^2 - M_g + I = 0 (153 yrs older than Li 1997), and Harris's 1913 EOQ blow-up J(r) > 1 (84 yrs older) into the open Mertens critical-strip horizon. Panels 1-8 are unconditionally verified while Panel 9 in each lineage marks an open frontier over Z or Q.",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "license": "MIT",
+  "version": "2026.12.25",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "Pyles, Jonathan",
+      "affiliation": "Independent Researcher, SVH — Silver Horses"
+    }
+  ],
+  "keywords": [
+    "Beal Conjecture",
+    "Riemann Hypothesis",
+    "Li Criterion",
+    "Rank-3 Hypergeometric Motives",
+    "Cardano Depressed Cubic",
+    "Eisenstein Integers",
+    "EOQ Joukowsky Curve",
+    "SL2(Z)",
+    "Argand Clocks",
+    "Lean 4",
+    "Mathlib4",
+    "History of Mathematics",
+    "Mathematical Visualization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25588205",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25589062",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-book"
+    },
+    {
+      "identifier": "10.5281/zenodo.25589549",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25140123",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ],
+  "access_right": "open"
+}
