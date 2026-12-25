@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+title: "One Red Dot Seen by Nine Theories: Three Lean 4-Verified Multi-Century Symbol Lineages (1545–2026) Linking Classical Algebra and Operations Laws to Beal's Conjecture, Rank-3 Motives, and the Riemann Hypothesis"
+message: "If you cite this research monograph, the 27-panel lineage ledger, or the synchronized 60fps mathematical animations, please use the metadata below."
+type: software
+authors:
+  - family-names: Pyles
+    given-names: Jonathan
+    affiliation: "Independent Researcher, SVH — Silver Horses"
+version: "2026.12.25"
+date-released: "2026-12-25"
+license: MIT
+repository-code: "https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages"
+url: "https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages"
+abstract: >-
+  Research monograph, 27/27 exact-Q panel verification suite, interactive 60fps HTML5 studio,
+  native macOS Swift renderer, and three 1080x1350 60fps H.264 synchronized animations tracing
+  three complete nine-theory lineages (1545–2026) discovered across the audited 104/104 SVH
+  ecosystem. Documents ten verbatim classical symbol survivals spanning 80 to 481 years across
+  Beal's Conjecture (Cauchy weighted AM–GM 172 yrs, Eisenstein norm 149 yrs, Harris EOQ 80 yrs),
+  Rank-3 hypergeometric motives (Cardano depressed cubic 481 yrs, Vieta reciprocity 411 yrs,
+  Euler zeta(4) 292 yrs, Simpson multisection 267 yrs, Clausen lift 198 yrs, Dirichlet 187 yrs),
+  and the Riemann critical line (Cardano–Jensen shift 474 yrs, Eisenstein order-3 M_g 153 yrs,
+  Harris EOQ radial blow-up 84 yrs). Panels 1–8 are unconditionally verified while Panel 9 in
+  each lineage explicitly preserves the open arithmetic frontier over Z or Q.
+keywords:
+  - Beal Conjecture
+  - Riemann Hypothesis
+  - Rank-3 Hypergeometric Motives
+  - Cardano Depressed Cubic
+  - Eisenstein Integers
+  - EOQ Joukowsky Curve
+  - SL2(Z)
+  - Argand Clocks
+  - Lean 4
+  - Mathematical Visualization
+references:
+  - type: software
+    title: "SVH Beal Conjecture Program: Unified Hypergeometric & Mathlib4 Synthesis"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25588205"
+    url: "https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis"
+    year: 2026
+  - type: book
+    title: "SVH Unified Textbook — From Basic Fractions to Calibrated Argand Clocks on Phi"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25589062"
+    url: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
+    year: 2026
+  - type: software
+    title: "SVH Comparative Theorem Benchmark Atlas"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25589549"
+    url: "https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas"
+    year: 2026
+  - type: software
+    title: "The SVH Beal Conjecture Program (Foundations Edition)"
+    authors:
+      - family-names: Pyles
+        given-names: Jonathan
+    doi: "10.5281/zenodo.25140123"
+    url: "https://github.com/svh-silverhorses/svh-beal-conjecture"
+    year: 2026
