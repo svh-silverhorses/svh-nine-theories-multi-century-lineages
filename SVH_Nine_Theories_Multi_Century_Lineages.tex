@@ -56,10 +56,10 @@ For every $k > 0$ with $u = \varphi(k) = k/(k+1)$, $J(k) := \tfrac{1}{2}(k + k^{
 \end{theorem}
 
 \begin{proof}
-Parts~(1), (3), and~(4) follow by direct polynomial algebra and $2\times 2$ matrix multiplication (\texttt{ClassicalToFrontierBridges.lean}, \texttt{0 sorryAx}). For~(2), weighted AM--GM with weights $x/(x+y)$ and $y/(x+y)$ gives $(A^x/x)^x(B^y/y)^y \le ((A^x+B^y)/(x+y))^{x+y} = (C^z/(x+y))^{x+y}$. For~(5), dividing numerator and denominator of $256(k^2+k+1)^3/(k^2(k+1)^2)$ by $k^3$ gives $256(k+1+k^{-1})^3/(k+2+k^{-1}) = 128(2J+1)^3/(J+1)$; since $J(k) - 1 = (k-1)^2/(2k) \ge 0$ and $\tfrac{d}{dJ}[128(2J+1)^3/(J+1)] = 128(2J+1)^2(4J+5)/(J+1)^2 > 0$ on $[1,\infty)$, the unique minimum is $128\cdot 27/2 = 1728$.
+Parts~(1), (3), and~(4) follow by direct polynomial algebra and $2\times 2$ matrix multiplication (\texttt{ClassicalToFrontierBridges.lean}, \texttt{ProofD\_Collision.lean}, \texttt{0 sorryAx}). For~(2), weighted AM--GM with weights $y/(x+y)$ on $A^x/y$ and $x/(x+y)$ on $B^y/x$ gives $(A^x/y)^y(B^y/x)^x \le ((A^x+B^y)/(x+y))^{x+y} = (C^z/(x+y))^{x+y}$, which clears denominators to $(x+y)^{x+y}(AB)^{xy} \le x^x y^y C^{z(x+y)}$. For~(5), dividing numerator and denominator of $256(k^2+k+1)^3/(k^2(k+1)^2)$ by $k^3$ gives $256(k+1+k^{-1})^3/(k+2+k^{-1}) = 128(2J+1)^3/(J+1)$; since $J(k) - 1 = (k-1)^2/(2k) \ge 0$ and $\tfrac{d}{dJ}[128(2J+1)^3/(J+1)] = 128(2J+1)^2(4J+5)/(J+1)^2 > 0$ on $[1,\infty)$, the unique minimum is $128\cdot 27/2 = 1728$.
 \end{proof}
 
-Over function fields $k[X]$ (Panel~7), Mason--Stothers forces $\deg(c^z) < \deg\operatorname{rad}(abc)$ and closes Beal unconditionally (\texttt{ProofF\_MathlibFLT\_Hypergeometric.lean}). Over $\mathbb{Z}$ (Panels~8--9), the Gen-8 ARM64 NEON floor ($10^{54}$) and AM--GM-lifted Szpiro ceiling ($10^{110.32}$) compress the corridor, yet three level-864 non-CM twists survive on $(3,4,13)$ after our unconditional $6 \to 3$ Approach~A03 cut.
+Over function fields $k[X]$ (Panel~7), Mason--Stothers forces $\deg(c^z) < \deg\operatorname{rad}(abc)$ and closes Beal unconditionally (\texttt{beal\_polynomial\_unconditional} in \texttt{ProofF\_MathlibFLT\_Hypergeometric.lean}). Over $\mathbb{Z}$ (Panels~8--9), the Gen-8 ARM64 NEON floor ($10^{54}$) and AM--GM-lifted Szpiro ceiling ($10^{110.32}$) compress the corridor, yet three level-864 non-CM twists survive on $(3,4,13)$ after our unconditional $6 \to 3$ Approach~A03 cut.
 
 \section{Lineage 2: From Cardano's Cubic to Rank-3 Motives (1545--2026)}
 

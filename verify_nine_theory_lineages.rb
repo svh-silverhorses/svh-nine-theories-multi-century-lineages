@@ -72,7 +72,7 @@ szpiro_lift_34 = ((7.0**7) / ((3.0**3) * (4.0**4)))**(8.0 / 12.0) # 24.19 or exa
 amgm_ok = (lhs_amgm <= rhs_amgm)
 failures += 1 unless record(rows, "L1-P2", "Lineage 1: Ratios to Beal", 2, "Weighted AM-GM",
   1821, 1993, 172, "Deterministic (Lean 4)",
-  "(x+y)^(x+y) (AB)^(xy) <= x^x y^y C^(x+y)",
+  "(x+y)^(x+y) (AB)^(xy) <= x^x y^y C^(z(x+y))",
   "beal_amgm_integer_radical_sharpener",
   "Exact Z at (A,B,x,y)=(2,3,3,4): RHS-LHS >= 0", "margin=#{rhs_amgm - lhs_amgm}", amgm_ok)
 
@@ -83,7 +83,7 @@ ident_e = norm_e - ((a_e + b_e / 2)**2 + Rational(3, 4) * b_e**2)
 failures += 1 unless record(rows, "L1-P3", "Lineage 1: Ratios to Beal", 3, "Eisenstein norm",
   1844, 1993, 149, "Deterministic (Lean 4)",
   "N(a - b*omega) = a^2 + ab + b^2 >= (3/4) M^2",
-  "eisenstein_norm_lower_bound",
+  "Q_ge_three_fourths_M_sq + SeriesI_Eisenstein.norm_mul",
   "Exact Q completion identity residual", "#{ident_e}", ident_e == 0 && norm_e >= Rational(3, 4) * [a_e**2, b_e**2].max)
 
 # L1-P4: Harris 1913 Factory EOQ sensitivity J(k) = (k + 1/k)/2 >= 1
@@ -124,7 +124,7 @@ recip_sum_345 = Rational(1, 3) + Rational(1, 4) + Rational(1, 5) # 47/60 < 1
 failures += 1 unless record(rows, "L1-P7", "Lineage 1: Ratios to Beal", 7, "Function-field Beal k[X]",
   1981, 2026, 45, "Deterministic (Lean 4, Closed)",
   "deg(c^z) < deg rad(abc) => deg = 0 only",
-  "ProofF_MathlibFLT_Hypergeometric.lean (beal_function_field)",
+  "beal_polynomial_unconditional (ProofF_MathlibFLT_Hypergeometric.lean)",
   "Exact Q hyperbolic exponent deficit 1 - (1/3+1/4+1/5)", "#{1 - recip_sum_345}", recip_sum_345 < 1)
 
 # L1-P8: Proof-Collision Dual-Jaw Vise (Gen-8 10^54 + AM-GM Szpiro 10^110.32 on (4,5,23))
@@ -174,7 +174,7 @@ vieta_prod = (det_v**2) / (vieta_denom**2)
 failures += 1 unless record(rows, "L2-P2", "Lineage 2: Cardano to Motives", 2, "Vieta clock reciprocity",
   1615, 2026, 411, "Deterministic (Lean 4)",
   "g'(z1) * g'(z2) = 1",
-  "vieta_argand_clock_reciprocity_law",
+  "mobius_clock_vieta_multiplier_reciprocity",
   "Exact Q Vieta product on g(z)=(3z+2)/(z+1)", "#{vieta_prod - 1}", vieta_prod == 1)
 
 # L2-P3: Euler's zeta(4) = pi^4 / 90 primitivity density rho_1 = 90/pi^4

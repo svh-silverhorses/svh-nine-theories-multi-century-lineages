@@ -355,7 +355,7 @@ let LINEAGES: [LineageSpec] = [
     LineageSpec(
         id: "beal",
         filename: "01_From_Elementary_Ratios_to_Beals_Conjecture.mp4",
-        previewBase: "preview_01_beal",
+        previewBase: "fig_01_beal_nine_theories_plate",
         cardHeader: "From elementary ratios to Beal’s Conjecture",
         panels: [
             PanelSpec(title: "Rational Argand clock", year: "1806 / SVH",
@@ -366,7 +366,7 @@ let LINEAGES: [LineageSpec] = [
                     .sup(.seq([.up("("), .it("AB"), .up(")")]), .it("xy")),
                     .up(" ≤ "),
                     .sup(.it("x"), .it("x")), .sup(.it("y"), .it("y")),
-                    .sup(.it("C"), .seq([.it("x"), .up("+"), .it("y")]))
+                    .sup(.it("C"), .seq([.it("z"), .up("("), .it("x"), .up("+"), .it("y"), .up(")")]))
                 ])),
             PanelSpec(title: "Eisenstein norm", year: "1844",
                 eq: .seq([
@@ -415,7 +415,7 @@ let LINEAGES: [LineageSpec] = [
     LineageSpec(
         id: "motive",
         filename: "02_From_Cardanos_Cubic_to_Rank3_Motives.mp4",
-        previewBase: "preview_02_motive",
+        previewBase: "fig_02_motive_nine_theories_plate",
         cardHeader: "From Cardano’s cubic to Rank-3 motives",
         panels: [
             PanelSpec(title: "Cardano depressed cubic", year: "1545",
@@ -478,7 +478,7 @@ let LINEAGES: [LineageSpec] = [
     LineageSpec(
         id: "rh",
         filename: "03_From_Mobius_Clocks_to_the_Critical_Line.mp4",
-        previewBase: "preview_03_rh",
+        previewBase: "fig_03_rh_nine_theories_plate",
         cardHeader: "From Möbius clocks to the critical line",
         panels: [
             PanelSpec(title: "Cardano–Jensen shift", year: "1545 / 2019",
@@ -1615,11 +1615,9 @@ func renderVideo(lineage: LineageSpec, outDir: URL, previewDir: URL) throws {
         let tau = Double(frameIdx) / Double(TOTAL_FRAMES)
         renderCardFrame(ctx, lineage: lineage, tau: tau)
 
-        // Export QA preview PNGs directly from the exact rendered video frame!
+        // Export crisp t = 2.50 s figure plate directly from the exact rendered video frame
         if frameIdx == 150 {
-            savePNG(from: ctx, to: previewDir.appendingPathComponent("\(lineage.previewBase)_t25.png"))
-        } else if frameIdx == 300 && lineage.id == "beal" {
-            savePNG(from: ctx, to: previewDir.appendingPathComponent("\(lineage.previewBase)_t50.png"))
+            savePNG(from: ctx, to: previewDir.appendingPathComponent("\(lineage.previewBase).png"))
         }
 
         let pts = CMTime(value: CMTimeValue(frameIdx), timescale: FPS)
