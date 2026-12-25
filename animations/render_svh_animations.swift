@@ -1248,36 +1248,58 @@ func drawPanelDiagram(_ ctx: CGContext, lineageId: String, idx: Int, bx: CGFloat
             drawRedParticle(ctx, mapX(cxVal), mapY(cxVal*cxVal*cxVal - 1.75*cxVal))
 
         case 1:
-            // 2. Euler Product over Primes (Re(s) > 1 half-plane)
-            let x0 = bx + 18, x1 = bx + bw - 16, yTop = by + 16, yBot = by + bh - 16
-            let xOne = x0 + (x1 - x0) * 0.42
+            // 2. Euler Product over Primes in the convergent half-plane Re(s) > 1
+            let x0 = bx + 16, x1 = bx + bw - 16, yTop = by + 16, yBot = by + bh - 16
+            let xAxisY = x0 + (x1 - x0) * 0.14
+            let xOne = x0 + (x1 - x0) * 0.36
+            // Shaded half-plane Re(s) > 1 where Euler product converges absolutely
             ctx.setFillColor(Pal.blueLight)
             ctx.fill(CGRect(x: xOne, y: yTop, width: x1 - xOne, height: yBot - yTop))
-            drawAxes(ctx, cx: x0 + 8, cy: cy, xMin: x0, xMax: x1, yMin: yTop, yMax: yBot, lblX: "σ")
+            drawAxes(ctx, cx: xAxisY, cy: cy, xMin: x0, xMax: x1, yMin: yTop, yMax: yBot, lblX: "σ", lblY: "t")
+            // Gold dashed boundary pole-wall at sigma = 1
             ctx.setLineDash(phase: 0, lengths: [4, 4])
             ctx.setStrokeColor(Pal.gold)
-            ctx.setLineWidth(2.0)
+            ctx.setLineWidth(2.2)
             ctx.beginPath()
             ctx.move(to: CGPoint(x: xOne, y: yTop))
             ctx.addLine(to: CGPoint(x: xOne, y: yBot))
             ctx.strokePath()
             ctx.setLineDash(phase: 0, lengths: [])
-            let primes = [2, 3, 5, 7, 11]
-            for (i, p) in primes.enumerated() {
-                let r = CGFloat(14 + i * 11)
-                let a = Double(i) * 1.1 + 2.0 * Double.pi * tau * (1.0 + Double(i) * 0.25)
-                let px = xOne + 48 + r * CGFloat(cos(a)) * 0.65
-                let py = cy - r * CGFloat(sin(a)) * 0.72
-                ctx.setStrokeColor(Pal.faint)
-                ctx.setLineWidth(1.2)
-                ctx.addEllipse(in: CGRect(x: xOne + 48 - r*0.65, y: cy - r*0.72, width: r*1.30, height: r*1.44))
-                ctx.strokePath()
-                drawDot(ctx, px, py, r: 3.4, fill: p == 2 ? Pal.gold : Pal.blue)
+            // Bold royal-blue analytic orbit squarely inside Re(s) > 1
+            let ox = xOne + (x1 - xOne) * 0.50
+            let oy = cy
+            let rx = (x1 - xOne) * 0.31
+            let ry = (yBot - yTop) * 0.28
+            ctx.setStrokeColor(Pal.blue)
+            ctx.setLineWidth(2.6)
+            ctx.addEllipse(in: CGRect(x: ox - rx, y: oy - ry, width: rx * 2, height: ry * 2))
+            ctx.strokePath()
+            // Inner gold harmonic prime-factor ring (representing 1 - p^-s factors)
+            ctx.setStrokeColor(Pal.gold)
+            ctx.setLineWidth(1.5)
+            ctx.addEllipse(in: CGRect(x: ox - rx * 0.52, y: oy - ry * 0.52, width: rx * 1.04, height: ry * 1.04))
+            ctx.strokePath()
+            // Four crisp prime-factor markers (p = 2, 3, 5, 7) riding smoothly on the inner ring
+            for (i, p) in [2, 3, 5, 7].enumerated() {
+                let pa = Double(i) * (Double.pi * 0.5) - 2.0 * Double.pi * tau
+                let ppx = ox + rx * 0.52 * CGFloat(cos(pa))
+                let ppy = oy - ry * 0.52 * CGFloat(sin(pa))
+                drawDot(ctx, ppx, ppy, r: p == 2 ? 4.2 : 3.4, fill: p == 2 ? Pal.gold : Pal.blueMid, stroke: Pal.white, lw: 1.0)
             }
-            let sx = xOne + 22 + CGFloat(0.5 + 0.42 * sin(2.0 * Double.pi * tau)) * (x1 - xOne - 32)
-            let sy = cy - CGFloat(0.35 * cos(2.0 * Double.pi * tau)) * (bh * 0.44)
+            // Crimson red dot riding cleanly ON the bold royal-blue orbit inside Re(s) > 1
+            let orbA = 2.0 * Double.pi * tau + Double.pi * 0.22
+            let sx = ox + rx * CGFloat(cos(orbA))
+            let sy = oy - ry * CGFloat(sin(orbA))
+            ctx.setStrokeColor(Pal.gold)
+            ctx.setLineWidth(1.6)
+            ctx.beginPath()
+            ctx.move(to: CGPoint(x: ox, y: oy))
+            ctx.addLine(to: CGPoint(x: sx, y: sy))
+            ctx.strokePath()
+            drawDot(ctx, ox, oy, r: 3.4, fill: Pal.header)
             drawRedParticle(ctx, sx, sy)
             drawText(ctx, "σ = 1", x: xOne + 6, y: yTop + 13, font: fontSmallLbl, color: Pal.gold, align: .left)
+            drawText(ctx, "Re(s) > 1", x: x1 - 5, y: yTop + 13, font: fontSmallLbl, color: Pal.blue, align: .right)
 
         case 2:
             // 3. Simpson Alternating Strip Filter eta(s) = (1 - 2^(1-s)) zeta(s)

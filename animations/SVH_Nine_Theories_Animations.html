@@ -1307,33 +1307,55 @@
         });
       } else if (idx === 1) {
         // 2. Euler Product Convergent Half-Plane Re(s) > 1
-        const x0 = bx + 18, x1 = bx + bw - 18, yTop = by + 16, yBot = by + bh - 18;
-        const xOne = cx - 10;
+        const x0 = bx + 16, x1 = bx + bw - 16, yTop = by + 16, yBot = by + bh - 16;
+        const xAxisY = x0 + (x1 - x0) * 0.14;
+        const xOne = x0 + (x1 - x0) * 0.36;
         ctx.fillStyle = PAL.blueLight;
         ctx.fillRect(xOne, yTop, x1 - xOne, yBot - yTop);
-        drawAxes(bx + 36, cy, x0, x1, yTop, yBot, "σ", "t");
+        drawAxes(xAxisY, cy, x0, x1, yTop, yBot, "σ", "t");
         ctx.strokeStyle = PAL.gold;
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.4;
         ctx.setLineDash([5, 4]);
         ctx.beginPath();
         ctx.moveTo(xOne, yTop);
         ctx.lineTo(xOne, yBot);
         ctx.stroke();
         ctx.setLineDash([]);
-        // Orbit inside Re(s) > 1
-        const ox = xOne + (x1 - xOne) * 0.52, oy = cy;
-        const rx = (x1 - xOne) * 0.30, ry = (yBot - yTop) * 0.32;
+        // Bold royal-blue analytic orbit squarely inside Re(s) > 1
+        const ox = xOne + (x1 - xOne) * 0.50, oy = cy;
+        const rx = (x1 - xOne) * 0.31, ry = (yBot - yTop) * 0.28;
         ctx.beginPath();
         ctx.ellipse(ox, oy, rx, ry, 0, 0, Math.PI * 2);
         ctx.strokeStyle = PAL.blue;
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.8;
         ctx.stroke();
-        const a = 2 * Math.PI * tau;
-        drawRedParticle(ox + rx * Math.cos(a), oy + ry * Math.sin(a));
+        // Inner gold prime-factor ring (p = 2, 3, 5, 7)
+        ctx.beginPath();
+        ctx.ellipse(ox, oy, rx * 0.52, ry * 0.52, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        [2, 3, 5, 7].forEach((p, i) => {
+          const pa = i * (Math.PI * 0.5) - 2 * Math.PI * tau;
+          drawDot(ox + rx * 0.52 * Math.cos(pa), oy - ry * 0.52 * Math.sin(pa), p === 2 ? 4.5 : 3.6, p === 2 ? PAL.gold : PAL.blueMid, "#FFFFFF");
+        });
+        const a = 2 * Math.PI * tau + Math.PI * 0.22;
+        const sx = ox + rx * Math.cos(a), sy = oy - ry * Math.sin(a);
+        ctx.strokeStyle = PAL.gold;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(sx, sy);
+        ctx.stroke();
+        drawDot(ox, oy, 3.6, PAL.header);
+        drawRedParticle(sx, sy);
         ctx.fillStyle = PAL.gold;
-        ctx.font = "bold 11px -apple-system, sans-serif";
+        ctx.font = "bold 11.5px -apple-system, sans-serif";
         ctx.textAlign = "left";
         ctx.fillText("σ = 1", xOne + 6, yTop + 13);
+        ctx.fillStyle = PAL.blue;
+        ctx.textAlign = "right";
+        ctx.fillText("Re(s) > 1", x1 - 4, yTop + 13);
       } else if (idx === 2) {
         // 3. Simpson Strip Filter eta(1/2 + i*gamma) spiral passing through 0 at zeros
         const R = Math.min(bw, bh) * 0.38;

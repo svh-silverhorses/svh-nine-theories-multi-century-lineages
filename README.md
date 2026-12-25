@@ -5,69 +5,87 @@
 [![Verification](https://img.shields.io/badge/Panel%20Verification-27%2F27%20PASS-059669)](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv)
 [![SVH Ecosystem](https://img.shields.io/badge/SVH%20Ecosystem-104%2F104%20Verified-1D4E89)](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/blob/main/THEOREM_CENSUS.md)
 
-> **Quick Links:** [Typeset Full-Proof PDF](SVH_Nine_Theories_Multi_Century_Lineages.pdf) &nbsp;|&nbsp; [`amsart` LaTeX Source](SVH_Nine_Theories_Multi_Century_Lineages.tex) &nbsp;|&nbsp; [Complete Single-Page Paper](SVH_Nine_Theories_Multi_Century_Lineages.md) &nbsp;|&nbsp; [Source Bundle (`.tar.gz`)](SVH_Nine_Theories_Multi_Century_Lineages_Source.tar.gz) &nbsp;|&nbsp; [27-Panel CSV Ledger](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv) &nbsp;|&nbsp; [Interactive 60fps Studio](animations/SVH_Nine_Theories_Animations.html) &nbsp;|&nbsp; [Ruby Verifier](verify_nine_theory_lineages.rb) &nbsp;|&nbsp; [Swift 60fps Renderer](animations/render_svh_animations.swift)
+**SVH ✧ Silver Horses — ⚜ The Philosophers** · **Author:** Jonathan Pyles (December 25, 2026)  
+**Permanent Zenodo DOI:** [`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)
 
-**SVH ✧ Silver Horses — ⚜ The Philosophers**  
-**Author:** Jonathan Pyles (Independent Researcher, SVH — Silver Horses)  
-**Date:** December 25, 2026  
-**Permanent Zenodo DOI (This Monograph):** [`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)  
-**Companion SVH Repositories & Zenodo DOIs:**  
-Unified Synthesis [`svh-beal-hypergeometric-synthesis`](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis) ([`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205)) &nbsp;|&nbsp; Unified Textbook [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook) ([`10.5281/zenodo.25589062`](https://doi.org/10.5281/zenodo.25589062)) &nbsp;|&nbsp; Comparative Atlas [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas) ([`10.5281/zenodo.25589549`](https://doi.org/10.5281/zenodo.25589549)) &nbsp;|&nbsp; Foundations [`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture) ([`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123))
+> **Quick Access:** [Typeset PDF (10 pp.)](SVH_Nine_Theories_Multi_Century_Lineages.pdf) · [Full Markdown Paper](SVH_Nine_Theories_Multi_Century_Lineages.md) · [`amsart` LaTeX](SVH_Nine_Theories_Multi_Century_Lineages.tex) · [27-Panel CSV](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv) · [60fps MP4 Videos](#synchronized-60fps-video-animations--format--where-to-find-them) · [Source `.tar.gz`](SVH_Nine_Theories_Multi_Century_Lineages_Source.tar.gz)
 
 ---
 
-## Executive Summary
+## What This Paper Proves
 
-Just as William Rowan Hamilton's 1834 energy symbol $H$ is **92 years older** than Erwin Schrödinger's 1926 wave equation $\hat{H}\psi = E\psi$ (as illustrated in `@matheorems`'s *"From calculus to quantum mechanics"* $3 \times 3$ animation), auditing all **`104 / 104`** machine-verified theorems and exact-$\mathbb{Q}$ certificates across the SVH ecosystem reveals **three complete nine-theory lineages** spanning **1545 to 2026**, where classical symbols survive **verbatim** across **80 to 481 years** inside our modern Lean 4 Beal, Rank-3 Motive, and Riemann Hypothesis bridges.
+Just as William Rowan Hamilton's 1834 energy function $H(q, p)$ is **92 years older** than Erwin Schrödinger's 1926 wave equation $\hat{H}\psi = E\psi$, auditing all **`104 / 104`** machine-verified theorems and exact-$\mathbb{Q}$ certificates across the SVH ecosystem reveals **three complete nine-theory lineages (1545–2026)** where classical symbols survive **verbatim across 80 to 481 years** inside modern Beal, Rank-3 Motive, and Riemann Hypothesis proofs.
 
-In every lineage, **one synchronized crimson dot** follows an exact, machine-verified path through **Panels 1–8** and enters an **honest open frontier in Panel 9** (integer Beal over $\mathbb{Z}$, Rank-3 automorphy lifting over $\mathbb{Q}$, and the classical Riemann Hypothesis over $\mathbb{Q}$).
+In every lineage, **one synchronized crimson dot** follows an exact, Lean 4-verified path through **Panels 1–8**, and enters an **honest open frontier in Panel 9** (integer Beal over $\mathbb{Z}$, global Rank-3 automorphy over $\mathbb{Q}$, and the classical Riemann Hypothesis over $\mathbb{Q}$).
 
 ![Figure 4 — Verbatim Multi-Century Symbol Survivals Inside the 104/104 SVH Corpus (1545–2026)](figures/fig_04_multi_century_age_gap_timeline.svg)
 
 ---
 
-## The Three Synchronized Nine-Theory Lineages & 60fps MP4 Loops
+## The Three Nine-Theory Lineages & Synchronized Visual Plates
 
-| Lineage | Shared State (Red Dot) | Span & Longest Verbatim Symbol Gap | Synchronized 60fps H.264 Video (`1080×1350`, `10.0 s`) | Open Panel-9 Boundary |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | Beal power-balance ratio $k = A^x / B^y$ | `1806 → 2026` · Cauchy AM–GM (`172 yrs`), Eisenstein norm (`149 yrs`), Harris EOQ (`80 yrs` older than Beal 1993) | [`01_From_Elementary_Ratios_to_Beals_Conjecture.mp4`](animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) (`3.5 MB`) | Integer Beal over $\mathbb{Z}$ (3 surviving level-864 non-CM twists on $(3, 4, 13)$) |
-| **2** | Hypergeometric modulus $t \in (0, 1)$ | `1545 → 2026` · **Cardano cubic (`481 yrs`)**, Vieta (`411 yrs`), Euler $\zeta(4)$ (`292 yrs`), Simpson (`267 yrs`), Clausen (`198 yrs`) | [`02_From_Cardanos_Cubic_to_Rank3_Motives.mp4`](animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) (`3.9 MB`) | Rank-3 mod-13 Frobenius traces (global automorphy lifting over $\mathbb{Q}$) |
-| **3** | Complex zero $s = \sigma + i\gamma$ | `1545 → 2026` · **Cardano shift (`474 yrs` older than GORZ 2019)**, Eisenstein $M_g$ (`153 yrs` older than Li 1997), Harris EOQ (`84 yrs`) | [`03_From_Mobius_Clocks_to_the_Critical_Line.mp4`](animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) (`3.4 MB`) | Mertens $O(X^{1/2+\varepsilon})$ critical-strip horizon (classical RH over $\mathbb{Q}$) |
+### Lineage 1 — From Elementary Ratios to Beal's Conjecture (`1806 → 2026`)
+- **Shared State (Red Dot):** Beal power-balance ratio $k = A^x / B^y$ (and bounded share $u = \frac{k}{k+1}$)
+- **Verbatim Symbol Gaps (Older than Beal 1993):** Cauchy weighted AM–GM (`172 yrs`, lifting our $K=8$ Szpiro ceiling to $10^{110.32}$), Eisenstein norm (`149 yrs`, inside Frey $c_4 = 16Q$), Harris factory EOQ (`80 yrs`, verbatim inside $j(E) = \frac{128(2J+1)^3}{J+1} \ge 1728$)
+- **Open Panel-9 Horizon:** Integer Beal over $\mathbb{Z}$ (3 surviving level-864 non-CM twists on $(3, 4, 13)$)
+- **60fps Video (`1080 × 1350`, `10 s`, `3.5 MB`):** [View in Repo](animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) · [Direct Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4)
+
+![Lineage 1 — From elementary ratios to Beal's Conjecture](figures/fig_01_beal_nine_theories_plate.png)
 
 ---
 
-## Visual Plates (Exact Keyframes From the 60fps Rendered MP4 Loops)
-
-### Lineage 1 — From Elementary Ratios to Beal's Conjecture (`1806 → 2026`)
-![Lineage 1 — From elementary ratios to Beal's Conjecture](figures/fig_01_beal_nine_theories_plate.png)
-
 ### Lineage 2 — From Cardano's Cubic to Rank-3 Motives (`1545 → 2026`)
+- **Shared State (Red Dot):** Hypergeometric modulus $t \in (0, 1)$
+- **Verbatim Symbol Gaps:** **Cardano depressed cubic (`481 yrs`)**, Vieta reciprocity (`411 yrs`), Euler's $\zeta(4)$ (`292 yrs`), Simpson multisection (`267 yrs`), Clausen square lift (`198 yrs`), Dirichlet class number (`187 yrs`)
+- **Open Panel-9 Horizon:** Rank-3 mod-13 Frobenius traces (global automorphy lifting over $\mathbb{Q}$)
+- **60fps Video (`1080 × 1350`, `10 s`, `3.9 MB`):** [View in Repo](animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) · [Direct Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4)
+
 ![Lineage 2 — From Cardano's cubic to Rank-3 motives](figures/fig_02_motive_nine_theories_plate.png)
 
+---
+
 ### Lineage 3 — From Möbius Clocks to the Critical Line (`1545 → 2026`)
+- **Shared State (Red Dot):** Complex zero parameter $s = \sigma + i\gamma$
+- **Verbatim Symbol Gaps:** **Cardano–Jensen shift (`474 yrs` older than GORZ 2019)**, Eisenstein order-3 matrix $M_g^2 - M_g + I = 0$ (`153 yrs` older than Li 1997), Harris EOQ radial blow-up $J(r) \gt 1$ (`84 yrs` older than Li 1997)
+- **Open Panel-9 Horizon:** Mertens $O(X^{1/2+\varepsilon})$ critical-strip horizon (classical RH over $\mathbb{Q}$)
+- **60fps Video (`1080 × 1350`, `10 s`, `3.4 MB`):** [View in Repo](animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) · [Direct Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4)
+
 ![Lineage 3 — From Möbius clocks to the critical line](figures/fig_03_rh_nine_theories_plate.png)
 
 ---
 
-## Complete Publication Package Contents
+## Synchronized 60fps Video Animations — Format & Where to Find Them
 
-| Artifact | Purpose |
-| :--- | :--- |
-| [**`SVH_Nine_Theories_Multi_Century_Lineages.pdf`**](SVH_Nine_Theories_Multi_Century_Lineages.pdf) | Natural-flow, full-proof typeset research paper (embedded Figure 4 timeline + all three 3×3 plates, complete proofs, 27-panel ledger, 22 primary references) |
-| [**`SVH_Nine_Theories_Multi_Century_Lineages.tex`**](SVH_Nine_Theories_Multi_Century_Lineages.tex) | Standalone `amsart` LaTeX manuscript with full `\begin{theorem}` and `\begin{proof}` environments |
-| [**`SVH_Nine_Theories_Multi_Century_Lineages.md`**](SVH_Nine_Theories_Multi_Century_Lineages.md) | Complete single-page GitHub-native Markdown edition of the research paper |
-| [**`SVH_Nine_Theories_Multi_Century_Lineages_Source.tar.gz`**](SVH_Nine_Theories_Multi_Century_Lineages_Source.tar.gz) | Archival source bundle (`.tex`, `.md`, `README.md`, CSV ledger, Ruby verifier, Swift renderer, `LICENSE.md`, and all figures) |
-| [**`SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv`**](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv) | Machine-verified 27-row RFC 4180 CSV ledger (`L1-P1` through `L3-P9`, `27 / 27 PASS`) |
-| [**`verify_nine_theory_lineages.rb`**](verify_nine_theory_lineages.rb) | Zero-dependency Ruby verifier reproducing all `27 / 27` exact-`Rational` / analytic checks, the CSV ledger, and Figure 4 SVG |
-| [**`animations/SVH_Nine_Theories_Animations.html`**](animations/SVH_Nine_Theories_Animations.html) | Interactive 60fps HTML5 Canvas studio (all 3 lineages, Play/Pause/Scrubber, click-any-panel Lean 4 proof inspector, 10 s WebM exporter) |
-| [**`animations/render_svh_animations.swift`**](animations/render_svh_animations.swift) | Native macOS `CoreGraphics` + `CoreText` + `AVFoundation` renderer reproducing all three `1080 × 1350` 60fps H.264 `.mp4` loops (~11 s) |
-| [**`animations/01..03_*.mp4`**](animations/) | Three X-ready `1080 × 1350` (`4:5`) 60fps 10.00-second seamless-loop H.264 animations |
+All three synchronized animations are rendered directly from exact equations using native macOS `CoreGraphics` + `CoreText` + `AVFoundation` ([`render_svh_animations.swift`](animations/render_svh_animations.swift)) in one uniform specification:
+
+- **Format & Codec:** `.mp4` (H.264 High Profile, `~8 Mbps` — ready for X, YouTube Shorts, Keynote, PowerPoint, desktop, and mobile)
+- **Dimensions & Timing:** `1080 × 1350` (`4:5` vertical portrait), `60.0 fps`, `600` frames (`10.00 s` seamless continuous loop)
+- **Interactive Browser Studio:** Download and open [`SVH_Nine_Theories_Animations.html`](animations/SVH_Nine_Theories_Animations.html) locally in any browser for live 60fps playback across all 27 panels, scrubber/speed controls, a clickable Lean 4 proof inspector, and client-side WebM recording.
+
+| Animation | Specs | Repository & Download |
+| :--- | :--- | :--- |
+| **Video 1 — Beal's Conjecture** | `1080×1350` · `60 fps` · `10 s` · `3.5 MB` | [Open in `animations/`](animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) · [Direct MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) |
+| **Video 2 — Rank-3 Motives** | `1080×1350` · `60 fps` · `10 s` · `3.9 MB` | [Open in `animations/`](animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) · [Direct MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) |
+| **Video 3 — Critical Line (RH)** | `1080×1350` · `60 fps` · `10 s` · `3.4 MB` | [Open in `animations/`](animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) · [Direct MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) |
+| **Interactive 60fps Studio** | Single-file HTML5 Canvas (`76 KB`) | [Open in `animations/`](animations/SVH_Nine_Theories_Animations.html) · [Direct HTML](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/SVH_Nine_Theories_Animations.html) |
+
+- **Cloud & Archival Mirrors:** All three `.mp4` loops and the interactive HTML5 studio are archived permanently on Zenodo ([`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)) and synced to Google Drive (`05 — Study Guides, Fractals & Visualizations / SVH_Nine_Theories_Multi_Century_Lineages_Paper / animations/`).
 
 ---
 
-## Reproducing All 27 Certificates, Figure 4 SVG & All Three 60fps MP4 Videos
+## Complete Publication Package
 
-Zero external Ruby gems or third-party video tools are required on macOS:
+| Deliverable | Description |
+| :--- | :--- |
+| [**Typeset Full-Proof PDF**](SVH_Nine_Theories_Multi_Century_Lineages.pdf) | 10-page natural-flow monograph with Figure 4 timeline, all three 3×3 plates, full proofs, and 22 primary references |
+| [**`amsart` LaTeX Source**](SVH_Nine_Theories_Multi_Century_Lineages.tex) | Standalone journal LaTeX manuscript with full theorem and proof environments |
+| [**Single-Page Markdown Paper**](SVH_Nine_Theories_Multi_Century_Lineages.md) | Complete GitHub-native readable edition of the research paper |
+| [**27-Panel Verification CSV**](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv) | Machine-verified 27-row RFC 4180 ledger (`L1-P1` through `L3-P9`, `27 / 27 PASS`) |
+| [**Zero-Dep Ruby Verifier**](verify_nine_theory_lineages.rb) | Reproduces all `27 / 27` exact-`Rational` / analytic checks, the CSV ledger, and Figure 4 SVG |
+| [**Native Swift 60fps Renderer**](animations/render_svh_animations.swift) | Reproduces all three `1080 × 1350` 60fps H.264 `.mp4` videos and plates on macOS (~11 s) |
+| [**Archival Source Bundle**](SVH_Nine_Theories_Multi_Century_Lineages_Source.tar.gz) | Complete `.tar.gz` archive (`.tex`, `.md`, `README`, `LICENSE`, `.zenodo.json`, `CITATION.cff`, CSV, scripts, figures) |
+
+### Reproduce Locally (macOS, Zero External Dependencies)
 
 ```zsh
 /usr/bin/ruby -EUTF-8 verify_nine_theory_lineages.rb
@@ -76,23 +94,15 @@ Zero external Ruby gems or third-party video tools are required on macOS:
 
 ---
 
-## Synchronized 60fps Video Animations — Format & Where to Find Them
+## Companion SVH Repositories & Permanent Zenodo DOIs
 
-All three synchronized animations are encoded directly from exact mathematical equations using native macOS `CoreGraphics` + `CoreText` + `AVFoundation` (`animations/render_svh_animations.swift`) in a uniform broadcast-ready specification:
-
-- **Container & Codec:** MP4 (`.mp4`), H.264 High Profile (`~8 Mbps` average bitrate, compatible with X / Twitter, YouTube Shorts, Keynote, PowerPoint, and all desktop/mobile browsers)
-- **Resolution & Aspect Ratio:** `1080 × 1350` (`4:5` vertical editorial card, matching the 3 × 3 grid format with genuine CoreText horizontal fraction bars)
-- **Frame Rate & Duration:** `60.0 fps`, `600` frames (`10.00 s` seamless continuous loop — zero jump between frame 600 and frame 1)
-- **Interactive Companion:** Open [`animations/SVH_Nine_Theories_Animations.html`](animations/SVH_Nine_Theories_Animations.html) locally in any browser for live 60fps playback across all three lineages, scrubber/speed controls, a clickable Lean 4 proof inspector on all 27 panels, and client-side WebM export.
-
-| Animation | File Location in Repository | Specs & Size | Direct Download (GitHub Raw) |
-| :--- | :--- | :--- | :--- |
-| **Video 1 — Ratios to Beal's Conjecture** (`1806 → 2026`) | [`animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4`](animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) | `1080 × 1350` · `60 fps` · `10.00 s` · H.264 (`3.5 MB`) | [Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) |
-| **Video 2 — Cardano's Cubic to Rank-3 Motives** (`1545 → 2026`) | [`animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4`](animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) | `1080 × 1350` · `60 fps` · `10.00 s` · H.264 (`3.9 MB`) | [Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) |
-| **Video 3 — Möbius Clocks to the Critical Line** (`1545 → 2026`) | [`animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4`](animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) | `1080 × 1350` · `60 fps` · `10.00 s` · H.264 (`3.4 MB`) | [Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) |
-| **Interactive 60fps Studio** (All 3 Lineages · 27 Panels) | [`animations/SVH_Nine_Theories_Animations.html`](animations/SVH_Nine_Theories_Animations.html) | Self-contained HTML5 Canvas (`76 KB`) | [Download HTML](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/SVH_Nine_Theories_Animations.html) |
-
-- **Additional Mirrors:** All three `.mp4` videos and the interactive HTML5 studio are also archived in the permanent Zenodo release ([`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)) and in the synced Google Drive folder (`05 — Study Guides, Fractals & Visualizations / SVH_Nine_Theories_Multi_Century_Lineages_Paper / animations/`).
+| Repository | Permanent Zenodo DOI | Scope |
+| :--- | :---: | :--- |
+| [`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture) | [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123) | Foundations Edition (`65/65` Lean 4, `482T+` ARM64 NEON sieves, Series I–XI) |
+| [`svh-beal-hypergeometric-synthesis`](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis) | [`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205) | Unified Synthesis (`104/104` ecosystem, PWZ/DLMF Ch. 16, `17 U.S.C. § 102(b)` & RH bridges) |
+| [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook) | [`10.5281/zenodo.25589062`](https://doi.org/10.5281/zenodo.25589062) | Unified Textbook (`4,444` Argand Clocks, 3D Harmonics Studio, Euler $\zeta(4)$ Paper) |
+| [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas) | [`10.5281/zenodo.25589549`](https://doi.org/10.5281/zenodo.25589549) | 20-Framework Parsability, Practicality & Depth Benchmark Atlas |
+| [`svh-nine-theories-multi-century-lineages`](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages) | [`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972) | **This Repository** — Multi-Century Lineages Monograph & Three 60fps Animations |
 
 ---
 
