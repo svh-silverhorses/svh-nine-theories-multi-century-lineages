@@ -76,11 +76,23 @@ Zero external Ruby gems or third-party video tools are required on macOS:
 
 ---
 
-## Ready-to-Post X / Social Summaries (Paired to Each MP4)
+## Synchronized 60fps Video Animations — Format & Where to Find Them
 
-- **Video 1 (`01_From_Elementary_Ratios_to_Beals_Conjecture.mp4`):** *"The $J(k)$ inside the Beal–Frey curve's modular $j$-invariant is 80 years older than Beal's Conjecture — and Eisenstein's norm inside its $c_4$ invariant is 149 years older. Ford Harris wrote $J(k) = \frac{1}{2}(k + k^{-1})$ in 1913 for factory lot sizing; Cauchy's 1821 weighted AM–GM lifts our $K=8$ Szpiro ceiling to $10^{110.32}$, and Harris's $J(k)$ lands verbatim inside $j(E_{\mathrm{Frey}}) = 128(2J+1)^3/(J+1) \ge 1728$. The red dot is one Beal power ratio $k = A^x / B^y$ seen by nine theories: exact and Lean 4-verified in the first eight, dissolving into the three uneliminated level-864 non-CM twists in the ninth."*
-- **Video 2 (`02_From_Cardanos_Cubic_to_Rank3_Motives.mp4`):** *"The cubic governing our 2026 Rank-3 hypergeometric motive is 481 years older than modern Diophantine geometry. Cardano depressed the cubic in 1545 to kill its quadratic term; that exact zero-$m^2$ shift is the DLMF Ch. 16 excess-$s=-1$ numerator $m^3 - \frac{7}{48}m + \frac{5}{432}$ linking Vieta (1615), Euler's $\zeta(4)$ (1734), Simpson (1759), Clausen (1828), and our exact-$\mathbb{Q}$ Picard–Fuchs corridor. The red dot is one modulus $t \in (0,1)$ seen by nine theories: exact in the first eight, scattering across mod-13 Frobenius traces in the ninth."*
-- **Video 3 (`03_From_Mobius_Clocks_to_the_Critical_Line.mp4`):** *"The matrix inside Li's 1997 Riemann Hypothesis criterion is 153 years older than Li's paper — and the radial blow-up penalty punishing off-line zeros is 84 years older. Li's clock matrix $M_g$ factors in $\mathrm{SL}_2(\mathbb{Z})$ as Gauss's 1801 inversion times Little's 1961 Planck matrix and obeys Eisenstein's 1844 order-3 polynomial $M_g^2 - M_g + I = 0$; any zero off $\mathrm{Re}(s) = \frac{1}{2}$ triggers Harris's 1913 EOQ sensitivity $J(r) \gt 1$. The red dot is one complex zero $s = \sigma + i\gamma$ seen by nine theories: exact in the first eight, fluctuating inside the open Mertens $O(X^{1/2+\varepsilon})$ critical-strip horizon in the ninth."*
+All three synchronized animations are encoded directly from exact mathematical equations using native macOS `CoreGraphics` + `CoreText` + `AVFoundation` (`animations/render_svh_animations.swift`) in a uniform broadcast-ready specification:
+
+- **Container & Codec:** MP4 (`.mp4`), H.264 High Profile (`~8 Mbps` average bitrate, compatible with X / Twitter, YouTube Shorts, Keynote, PowerPoint, and all desktop/mobile browsers)
+- **Resolution & Aspect Ratio:** `1080 × 1350` (`4:5` vertical editorial card, matching the 3 × 3 grid format with genuine CoreText horizontal fraction bars)
+- **Frame Rate & Duration:** `60.0 fps`, `600` frames (`10.00 s` seamless continuous loop — zero jump between frame 600 and frame 1)
+- **Interactive Companion:** Open [`animations/SVH_Nine_Theories_Animations.html`](animations/SVH_Nine_Theories_Animations.html) locally in any browser for live 60fps playback across all three lineages, scrubber/speed controls, a clickable Lean 4 proof inspector on all 27 panels, and client-side WebM export.
+
+| Animation | File Location in Repository | Specs & Size | Direct Download (GitHub Raw) |
+| :--- | :--- | :--- | :--- |
+| **Video 1 — Ratios to Beal's Conjecture** (`1806 → 2026`) | [`animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4`](animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) | `1080 × 1350` · `60 fps` · `10.00 s` · H.264 (`3.5 MB`) | [Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/01_From_Elementary_Ratios_to_Beals_Conjecture.mp4) |
+| **Video 2 — Cardano's Cubic to Rank-3 Motives** (`1545 → 2026`) | [`animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4`](animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) | `1080 × 1350` · `60 fps` · `10.00 s` · H.264 (`3.9 MB`) | [Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/02_From_Cardanos_Cubic_to_Rank3_Motives.mp4) |
+| **Video 3 — Möbius Clocks to the Critical Line** (`1545 → 2026`) | [`animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4`](animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) | `1080 × 1350` · `60 fps` · `10.00 s` · H.264 (`3.4 MB`) | [Download MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) |
+| **Interactive 60fps Studio** (All 3 Lineages · 27 Panels) | [`animations/SVH_Nine_Theories_Animations.html`](animations/SVH_Nine_Theories_Animations.html) | Self-contained HTML5 Canvas (`76 KB`) | [Download HTML](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/SVH_Nine_Theories_Animations.html) |
+
+- **Additional Mirrors:** All three `.mp4` videos and the interactive HTML5 studio are also archived in the permanent Zenodo release ([`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)) and in the synced Google Drive folder (`05 — Study Guides, Fractals & Visualizations / SVH_Nine_Theories_Multi_Century_Lineages_Paper / animations/`).
 
 ---
 

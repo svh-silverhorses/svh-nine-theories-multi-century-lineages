@@ -209,16 +209,16 @@ To ensure that the visual communication matches the rigor of the underlying proo
 6. C. F. Gauss, *Disquisitiones Arithmeticae*, Leipzig, 1801.
 7. J.-R. Argand, *Essai sur une manière de représenter les quantités imaginaires dans les constructions géométriques*, Paris, 1806.
 8. A.-L. Cauchy, *Cours d'analyse de l'École Royale Polytechnique*, Paris, 1821.
-9. T. Clausen, *Über die Fälle, wenn die Reihe von der Form $y = 1 + \frac{\alpha\beta}{1\cdot\gamma}x + \cdots$ ein Quadrat von der Form $z = 1 + \frac{\alpha'\beta'\gamma'}{1\cdot\delta'\varepsilon'}x + \cdots$ hat*, J. Reine Angew. Math. **3** (1828), 89–91.
+9. T. Clausen, *Über die Fälle, wenn die Reihe von der Form y = 1 + (αβ / 1·γ)x + … ein Quadrat von der Form z = 1 + (α′β′γ′ / 1·δ′ε′)x + … hat*, J. Reine Angew. Math. **3** (1828), 89–91.
 10. W. R. Hamilton, *On a General Method in Dynamics*, Phil. Trans. R. Soc. **124** (1834), 247–308.
 11. P. G. L. Dirichlet, *Recherches sur diverses applications de l'analyse infinitésimale à la théorie des nombres*, J. Reine Angew. Math. **19** (1839), 324–369.
 12. G. Eisenstein, *Beweis des Reciprocitätssatzes für die cubischen Reste in der Theorie der aus dritten Wurzeln der Einheit zusammengesetzten complexen Zahlen*, J. Reine Angew. Math. **27** (1844), 289–310.
 13. B. Riemann, *Über die Anzahl der Primzahlen unter einer gegebenen Grösse*, Monatsber. Königl. Preuss. Akad. Wiss. Berlin (1859), 671–680.
 14. L. Fuchs, *Zur Theorie der linearen Differentialgleichungen mit veränderlichen Coefficienten*, J. Reine Angew. Math. **66** (1866), 121–160.
-15. J. E. Littlewood, *Quelques conséquences de l'hypothèse que la fonction $\zeta(s)$ de Riemann n'a pas de zéros dans le demi-plan $\mathrm{Re}(s) \gt \frac{1}{2}$*, C. R. Acad. Sci. Paris **154** (1912), 263–266.
+15. J. E. Littlewood, *Quelques conséquences de l'hypothèse que la fonction ζ(s) de Riemann n'a pas de zéros dans le demi-plan Re(s) > 1/2*, C. R. Acad. Sci. Paris **154** (1912), 263–266.
 16. F. W. Harris, *How Many Parts to Make at Once*, Factory: The Magazine of Management **10** (1913), 135–136, 152.
 17. E. Schrödinger, *Quantisierung als Eigenwertproblem*, Annalen der Physik **79** (1926), 361–376.
-18. J. D. C. Little, *A Proof for the Queuing Formula: $L = \lambda W$*, Operations Research **9** (1961), 383–387.
+18. J. D. C. Little, *A Proof for the Queuing Formula: L = λW*, Operations Research **9** (1961), 383–387.
 19. R. C. Mason, *Diophantine Equations over Function Fields*, LMS Lecture Note Series **96**, Cambridge Univ. Press, 1984 (building on W. W. Stothers, 1981).
 20. D. Zagier (1981) & P. Sarnak (1981), *Eisenstein series and the Riemann zeta function* / *Asymptotic behavior of periodic orbits of the horocycle flow*, Comm. Pure Appl. Math. **34** (1981), 719–739.
 21. G. Frey, *Links between stable elliptic curves and certain Diophantine equations*, Ann. Univ. Sarav. Ser. Math. **1** (1986), 1–40.
