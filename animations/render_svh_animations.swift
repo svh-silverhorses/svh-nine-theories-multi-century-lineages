@@ -974,8 +974,9 @@ func drawPanelDiagram(_ ctx: CGContext, lineageId: String, idx: Int, bx: CGFloat
             drawDot(ctx, cx, cy, r: 4.0, fill: Pal.header)
             drawDot(ctx, x2, y2, r: 5.5, fill: Pal.gold, stroke: Pal.white, lw: 1.4)
             drawRedParticle(ctx, x1, y1)
-            drawText(ctx, "z₁", x: x1 + 9, y: y1 - 8, font: fontAxis, color: Pal.header, align: .left)
-            drawText(ctx, "z₂", x: x2 - 10, y: y2 + 12, font: fontAxis, color: Pal.gold, align: .right)
+            let lblR = R + 16
+            drawText(ctx, "z₁", x: cx + lblR * CGFloat(cos(ang)), y: cy - lblR * CGFloat(sin(ang)) + 4, font: fontAxis, color: Pal.header, align: .center)
+            drawText(ctx, "z₂", x: cx - lblR * CGFloat(cos(ang)), y: cy + lblR * CGFloat(sin(ang)) + 4, font: fontAxis, color: Pal.gold, align: .center)
 
         case 2:
             // 3. Euler's zeta(4) Primitive Lattice
