@@ -1,12 +1,12 @@
 # One Red Dot Seen by Nine Theories — Three Lean 4-Verified Multi-Century SVH Lineages (1545–2026)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25640972.svg)](https://doi.org/10.5281/zenodo.25640972)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25648050.svg)](https://doi.org/10.5281/zenodo.25648050)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![Verification](https://img.shields.io/badge/Panel%20Verification-27%2F27%20PASS-059669)](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv)
 [![SVH Ecosystem](https://img.shields.io/badge/SVH%20Ecosystem-104%2F104%20Verified-1D4E89)](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis/blob/main/THEOREM_CENSUS.md)
 
 **SVH ✧ Silver Horses — ⚜ The Philosophers** · **Author:** Jonathan Pyles (December 25, 2026)  
-**Permanent Zenodo DOI:** [`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)
+**Permanent Zenodo DOI:** [`10.5281/zenodo.25648050`](https://doi.org/10.5281/zenodo.25648050) *(Concept DOI [`10.5281/zenodo.25640971`](https://doi.org/10.5281/zenodo.25640971))*
 
 > **Quick Access:** [Typeset PDF (10 pp.)](SVH_Nine_Theories_Multi_Century_Lineages.pdf) · [Full Markdown Paper](SVH_Nine_Theories_Multi_Century_Lineages.md) · [`amsart` LaTeX](SVH_Nine_Theories_Multi_Century_Lineages.tex) · [27-Panel CSV](SVH_Nine_Theories_27_Panel_Lineage_Ledger.csv) · [60fps MP4 Videos](#synchronized-60fps-video-animations--format--where-to-find-them) · [Source `.tar.gz`](SVH_Nine_Theories_Multi_Century_Lineages_Source.tar.gz)
 
@@ -69,7 +69,7 @@ All three synchronized animations are rendered directly from exact equations usi
 | **Video 3 — Critical Line (RH)** | `1080×1350` · `60 fps` · `10 s` · `3.4 MB` | [Open in `animations/`](animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) · [Direct MP4](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/03_From_Mobius_Clocks_to_the_Critical_Line.mp4) |
 | **Interactive 60fps Studio** | Single-file HTML5 Canvas (`76 KB`) | [Open in `animations/`](animations/SVH_Nine_Theories_Animations.html) · [Direct HTML](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages/raw/main/animations/SVH_Nine_Theories_Animations.html) |
 
-- **Cloud & Archival Mirrors:** All three `.mp4` loops and the interactive HTML5 studio are archived permanently on Zenodo ([`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972)) and synced to Google Drive (`05 — Study Guides, Fractals & Visualizations / SVH_Nine_Theories_Multi_Century_Lineages_Paper / animations/`).
+- **Cloud & Archival Mirrors:** All three `.mp4` loops and the interactive HTML5 studio are archived permanently on Zenodo ([`10.5281/zenodo.25648050`](https://doi.org/10.5281/zenodo.25648050)) and synced to Google Drive (`05 — Study Guides, Fractals & Visualizations / SVH_Nine_Theories_Multi_Century_Lineages_Paper / animations/`).
 
 ---
 
@@ -98,11 +98,11 @@ All three synchronized animations are rendered directly from exact equations usi
 
 | Repository | Permanent Zenodo DOI | Scope |
 | :--- | :---: | :--- |
-| [`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture) | [`10.5281/zenodo.25140123`](https://doi.org/10.5281/zenodo.25140123) | Foundations Edition (`65/65` Lean 4, `482T+` ARM64 NEON sieves, Series I–XI) |
-| [`svh-beal-hypergeometric-synthesis`](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis) | [`10.5281/zenodo.25588205`](https://doi.org/10.5281/zenodo.25588205) | Unified Synthesis (`104/104` ecosystem, PWZ/DLMF Ch. 16, `17 U.S.C. § 102(b)` & RH bridges) |
-| [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook) | [`10.5281/zenodo.25589062`](https://doi.org/10.5281/zenodo.25589062) | Unified Textbook (`4,444` Argand Clocks, 3D Harmonics Studio, Euler $\zeta(4)$ Paper) |
-| [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas) | [`10.5281/zenodo.25589549`](https://doi.org/10.5281/zenodo.25589549) | 20-Framework Parsability, Practicality & Depth Benchmark Atlas |
-| [`svh-nine-theories-multi-century-lineages`](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages) | [`10.5281/zenodo.25640972`](https://doi.org/10.5281/zenodo.25640972) | **This Repository** — Multi-Century Lineages Monograph & Three 60fps Animations |
+| [`svh-beal-conjecture`](https://github.com/svh-silverhorses/svh-beal-conjecture) | [`10.5281/zenodo.25648055`](https://doi.org/10.5281/zenodo.25648055) | Foundations Edition (`65/65` Lean 4, `482T+` ARM64 NEON sieves, Series I–XI + Synced AMS Mirror) |
+| [`svh-beal-hypergeometric-synthesis`](https://github.com/svh-silverhorses/svh-beal-hypergeometric-synthesis) | [`10.5281/zenodo.25648049`](https://doi.org/10.5281/zenodo.25648049) | Unified Synthesis (`104/104` ecosystem, PWZ/DLMF Ch. 16, `17 U.S.C. § 102(b)` & RH bridges) |
+| [`svh-fractions-to-complexplane-step-by-step-unified-textbook`](https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook) | [`10.5281/zenodo.25647965`](https://doi.org/10.5281/zenodo.25647965) | Unified Textbook (`4,444` Argand Clocks, 3D Harmonics Studio, Euler $\zeta(4)$ Paper) |
+| [`svh-theorem-comparison-parsability-practicality-atlas`](https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas) | [`10.5281/zenodo.25647966`](https://doi.org/10.5281/zenodo.25647966) | 20-Framework Parsability, Practicality & Depth Benchmark Atlas |
+| [`svh-nine-theories-multi-century-lineages`](https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages) | [`10.5281/zenodo.25648050`](https://doi.org/10.5281/zenodo.25648050) | **This Repository** — Multi-Century Lineages Monograph & Three 60fps Animations |
 
 ---
 
