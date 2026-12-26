@@ -4,8 +4,8 @@
   "upload_type": "publication",
   "publication_type": "article",
   "license": "MIT",
-  "version": "2026.12.25",
-  "publication_date": "2026-12-25",
+  "version": "2026.12.26",
+  "publication_date": "2026-12-26",
   "creators": [
     {
       "name": "Pyles, Jonathan",
@@ -35,13 +35,13 @@
       "resource_type": "software"
     },
     {
-      "identifier": "10.5281/zenodo.25589062",
+      "identifier": "10.5281/zenodo.25647965",
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "publication-book"
     },
     {
-      "identifier": "10.5281/zenodo.25589549",
+      "identifier": "10.5281/zenodo.25647966",
       "relation": "isSupplementTo",
       "scheme": "doi",
       "resource_type": "software"

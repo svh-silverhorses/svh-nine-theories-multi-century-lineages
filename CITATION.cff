@@ -6,9 +6,9 @@ authors:
   - family-names: Pyles
     given-names: Jonathan
     affiliation: "Independent Researcher, SVH — Silver Horses"
-version: "2026.12.25"
-doi: "10.5281/zenodo.25640972"
-date-released: "2026-12-25"
+version: "2026.12.26"
+doi: "10.5281/zenodo.25640971"
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages"
 url: "https://github.com/svh-silverhorses/svh-nine-theories-multi-century-lineages"
@@ -48,7 +48,7 @@ references:
     authors:
       - family-names: Pyles
         given-names: Jonathan
-    doi: "10.5281/zenodo.25589062"
+    doi: "10.5281/zenodo.25647965"
     url: "https://github.com/svh-silverhorses/svh-fractions-to-complexplane-step-by-step-unified-textbook"
     year: 2026
   - type: software
@@ -56,7 +56,7 @@ references:
     authors:
       - family-names: Pyles
         given-names: Jonathan
-    doi: "10.5281/zenodo.25589549"
+    doi: "10.5281/zenodo.25647966"
     url: "https://github.com/svh-silverhorses/svh-theorem-comparison-parsability-practicality-atlas"
     year: 2026
   - type: software
